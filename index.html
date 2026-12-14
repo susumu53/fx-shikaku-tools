@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「FXをやる資格」認定講座 公式便利ツール集</title>
+  <style>
+    :root {
+      --navy: #13294b;
+      --navy-dark: #0d1d36;
+      --navy-light: #eef3f9;
+      --gold: #b08432;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 22px 16px;
+      border-bottom: 4px solid var(--gold);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: #dbe6f5;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 22px auto 64px;
+      padding: 0 16px;
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy);
+      background: var(--navy-light);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.24rem;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 16px 0 10px;
+      font-size: 1.06rem;
+      color: var(--navy);
+    }
+
+    .note-box {
+      background: var(--navy-light);
+      border-left: 4px solid var(--navy);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 5px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 13px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .danger-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 5px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 13px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .ok-box {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-left: 5px solid var(--ok-border);
+      color: var(--ok-text);
+      padding: 13px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .check-item:hover { background: #f8fafc; }
+
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .check-item.danger-check {
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn:hover { background: var(--navy-dark); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .kpi-card.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .kpi-card.ok .kpi-value { color: var(--ok-text); }
+    .kpi-card.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .kpi-card.warn .kpi-value { color: var(--warn-text); }
+    .kpi-card.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+    .kpi-card.danger .kpi-value { color: var(--danger-text); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--navy-light);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>「FXをやる資格」認定講座 公式便利ツール集</h1>
+    <p>開始前セルフチェック・2%ルール適正ロット計算・バルサラ破産確率・2026年税制チェッカー（ブラウザ完結）</p>
+  </header>
+
+  <main>
+    <nav class="tabs-nav" aria-label="ツール切替">
+      <button type="button" class="tab-btn active" data-tab="tab1">1. 開始前チェック＆詐欺診断</button>
+      <button type="button" class="tab-btn" data-tab="tab2">2. 2%ルール＆ロスカット耐性</button>
+      <button type="button" class="tab-btn" data-tab="tab3">3. 期待値・破産確率・DD回復</button>
+      <button type="button" class="tab-btn" data-tab="tab4">4. 2026年FX税制＆扶養チェッカー</button>
+    </nav>
+
+    <!-- TAB 1 -->
+    <section id="tab1" class="tab-panel active">
+      <div class="card">
+        <h2>1. 実取引開始前セルフチェック＆詐欺リスク診断（第1・10・11回対応）</h2>
+        <div class="note-box">
+          実取引の注文ボタンを押す前に、守りの条件が揃っているか・危険な詐欺やバイアスの罠に入っていないかをチェックします。
+        </div>
+
+        <h3>A. 開始前7段階チェック（できている項目にチェック）</h3>
+        <div class="check-list" id="prep-checks">
+          <label class="check-item"><input type="checkbox" data-lesson="第9回"><span><strong>① 登録業者の確認</strong>：金融庁登録済みの国内業者であり、全額信託保全・自己資本規制比率（120%を大きく上回るか）・ロスカット基準を確認した。</span></label>
+          <label class="check-item"><input type="checkbox" data-lesson="第2回"><span><strong>② 余剰資金と実効レバレッジ</strong>：生活防衛資金と切り離した余剰資金のみを入金し、実効レバレッジ上限（推奨3〜5倍以下）を決めた。</span></label>
+          <label class="check-item"><input type="checkbox" data-lesson="第3回"><span><strong>③ 注文操作の習熟</strong>：デモまたは1,000通貨以下で、成行・指値・逆指値・OCO・IFOの発注操作ミスをなくした。</span></label>
+          <label class="check-item"><input type="checkbox" data-lesson="第3回"><span><strong>④ 2%ルールとIFO固定</strong>：1回の最大損失を資金の1〜2%に固定し、エントリーと同時に逆指値（損切り）を設定している。</span></label>
+          <label class="check-item"><input type="checkbox" data-lesson="第4回"><span><strong>⑤ 時間帯とイベント管理</strong>：流動性極薄の早朝5〜8時、重要経済指標前後15〜30分、週末持ち越しの方針を定めた。</span></label>
+          <label class="check-item"><input type="checkbox" data-lesson="第6・8回"><span><strong>⑥ トレード記録（ジャーナル）</strong>：根拠・損切り幅・事前RR・結果・感情を毎回記録する運用を用意した。</span></label>
+          <label class="check-item"><input type="checkbox" data-lesson="第10回"><span><strong>⑦ 税務・扶養管理</strong>：確定申告の基準（会社員20万／住民税全額・非給与104万/43万・扶養62万）と損失時の繰越申告を把握した。</span></label>
+        </div>
+
+        <h3>B. 危険サイン・詐欺・行動バイアス警戒チェック（当てはまるものにチェック）</h3>
+        <div class="check-list" id="danger-checks">
+          <label class="check-item danger-check"><input type="checkbox" data-warn="sns"><span>SNS広告・DM・LINEグループ等で「絶対儲かる」「プロが売買指示を出す」「自動売買で何もしなくても稼げる」と勧められている。</span></label>
+          <label class="check-item danger-check"><input type="checkbox" data-warn="withdraw"><span>利益を出金するために「先に税金や解除手数料を振り込め」「暗号資産や金地金で渡せ」と要求されている。</span></label>
+          <label class="check-item danger-check"><input type="checkbox" data-warn="unreg"><span>「国内金融庁登録なのに追証なし・ゼロカットあり」または無登録の海外高倍率業者・借金をしての契約を勧められている。</span></label>
+          <label class="check-item danger-check"><input type="checkbox" data-warn="mental"><span>含み損が増えたとき「戻るまで待つ」「ナンピンで薄める」など、最初に決めた損切りを動かすクセがある。</span></label>
+        </div>
+
+        <button type="button" id="run-diag-btn" class="btn">診断結果を表示する</button>
+        <div id="diag-result" class="hidden" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab2" class="tab-panel">
+      <div class="card">
+        <h2>2. 2%ルール適正ロット・実効レバレッジ・ロスカット耐性＆コスト試算（第2・3・7回対応）</h2>
+        <div class="note-box">
+          「毎回なんとなく1万通貨」をやめ、口座資金と許容損失率（1〜2%）と損切り幅（またはATR）から適正通貨数・強制ロスカット逆行幅・年間スプレッド負担を自動計算します。
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="t2-balance">口座資金（円）</label>
+            <input type="number" id="t2-balance" value="300000" min="1000" step="10000">
+          </div>
+          <div class="field">
+            <label for="t2-risk">1回の許容リスク率（%）※推奨1〜2%</label>
+            <input type="number" id="t2-risk" value="2.0" min="0.1" max="20" step="0.1">
+          </div>
+          <div class="field">
+            <label for="t2-pair-type">通貨ペア区分</label>
+            <select id="t2-pair-type">
+              <option value="jpy">クロス円（USD/JPY、EUR/JPY 等：1pip=0.01円）</option>
+              <option value="usd">ドルストレート（EUR/USD、GBP/USD 等：1pip=0.0001ドル）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t2-rate">取引ペアの現在レート</label>
+            <input type="number" id="t2-rate" value="161.20" min="0.01" step="0.01">
+          </div>
+          <div class="field" id="t2-usdjpy-wrap" style="display:none;">
+            <label for="t2-usdjpy">換算用 USD/JPY レート（円）</label>
+            <input type="number" id="t2-usdjpy" value="161.20" min="1" step="0.1">
+          </div>
+          <div class="field">
+            <label for="t2-sl-mode">損切り幅の指定方法</label>
+            <select id="t2-sl-mode">
+              <option value="direct">pipsを直接入力</option>
+              <option value="atr">ATR(14) × 倍率で算出</option>
+            </select>
+          </div>
+          <div class="field" id="t2-sl-direct-wrap">
+            <label for="t2-sl-pips">損切り幅（pips）</label>
+            <input type="number" id="t2-sl-pips" value="50" min="1" step="1">
+          </div>
+          <div class="field hidden" id="t2-atr-pips-wrap">
+            <label for="t2-atr-pips">ATR(14)（pips）</label>
+            <input type="number" id="t2-atr-pips" value="25" min="1" step="1">
+          </div>
+          <div class="field hidden" id="t2-atr-mult-wrap">
+            <label for="t2-atr-mult">ATR倍率（推奨1.5〜2.0倍）</label>
+            <input type="number" id="t2-atr-mult" value="2.0" min="0.5" max="5" step="0.1">
+          </div>
+          <div class="field">
+            <label for="t2-lc-pct">国内ロスカット基準（証拠金維持率）</label>
+            <select id="t2-lc-pct">
+              <option value="100">100%（例：みんなのFX等）</option>
+              <option value="50">50%（例：GMOクリック・DMM等）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t2-spread">想定コスト：片道スプレッド等（pips）</label>
+            <input type="number" id="t2-spread" value="0.2" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="t2-trades-mo">月間取引回数（回）</label>
+            <input type="number" id="t2-trades-mo" value="20" min="0" step="1">
+          </div>
+        </div>
+
+        <div id="t2-output"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab3" class="tab-panel">
+      <div class="card">
+        <h2>3. 期待値・バルサラ破産確率・ドローダウン回復シミュレーター（第3・7回対応）</h2>
+        <div class="note-box">
+          勝率・リスクリワード比（RR）・1回リスク率・取引コスト摩擦から「実効期待値」「バルサラの破産確率（厳密数値解）」「ドローダウン回復必要利益率」を算出します。
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="t3-winrate">想定勝率（%）</label>
+            <input type="number" id="t3-winrate" value="40" min="1" max="99" step="0.5">
+          </div>
+          <div class="field">
+            <label for="t3-rr">理論リスクリワード比（平均利益÷平均損失）</label>
+            <input type="number" id="t3-rr" value="2.0" min="0.1" max="10" step="0.1">
+          </div>
+          <div class="field">
+            <label for="t3-risk">1回あたりのリスク率（%）</label>
+            <input type="number" id="t3-risk" value="2.0" min="0.2" max="50" step="0.2">
+          </div>
+          <div class="field">
+            <label for="t3-sl">平均損切り幅（pips）</label>
+            <input type="number" id="t3-sl" value="30" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="t3-friction">往復取引コスト摩擦（スプレッド＋滑り pips）</label>
+            <input type="number" id="t3-friction" value="0.3" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="t3-dd">検証したいドローダウン率（%）</label>
+            <input type="number" id="t3-dd" value="20" min="1" max="95" step="1">
+          </div>
+        </div>
+
+        <div id="t3-output"></div>
+
+        <h3>ドローダウンと元本回復の非対称性（早見表）</h3>
+        <table>
+          <thead>
+            <tr><th>ドローダウン（損失率）</th><th>100万円の残高</th><th>元本回復に必要な利益率</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10% 損失</td><td>90万円</td><td><strong>+11.1%</strong></td></tr>
+            <tr><td>20% 損失</td><td>80万円</td><td><strong>+25.0%</strong></td></tr>
+            <tr><td>50% 損失</td><td>50万円</td><td><strong>+100.0%（資金2倍）</strong></td></tr>
+            <tr><td>80% 損失</td><td>20万円</td><td><strong>+400.0%（資金5倍）</strong></td></tr>
+            <tr><td>90% 損失</td><td>10万円</td><td><strong>+900.0%（資金10倍）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab4" class="tab-panel">
+      <div class="card">
+        <h2>4. 2026年（令和8年分）FX税制・確定申告＆扶養チェッカー（第10回対応）</h2>
+        <div class="note-box">
+          2026年（令和8年分）の所得税基礎控除引上げ（最大104万円）と、据え置かれた住民税基礎控除（43万円）・扶養要件（合計所得62万円）のズレを確認するための概算チェッカーです。
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="t4-broker">利用口座の区分</label>
+            <select id="t4-broker">
+              <option value="domestic">国内FX（金融庁登録業者：申告分離20.315%）</option>
+              <option value="overseas">海外FX（国内未登録業者：総合課税・雑所得）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t4-status">所得属性</label>
+            <select id="t4-status">
+              <option value="salary">給与所得者（年収2,000万円以下・1か所給与）</option>
+              <option value="nonsalary">非給与所得者（専業・主婦/主夫・学生等）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t4-fx-income">FXの年間所得（確定利益＋確定スワップ－経費：円）</label>
+            <input type="number" id="t4-fx-income" value="800000" step="10000">
+          </div>
+          <div class="field">
+            <label for="t4-other-income">FX以外の合計所得金額（給与所得控除後など：円）</label>
+            <input type="number" id="t4-other-income" value="0" min="0" step="10000">
+          </div>
+          <div class="field">
+            <label for="t4-other-return">医療費控除・ふるさと納税（ワンストップ外）等で確定申告しますか？</label>
+            <select id="t4-other-return">
+              <option value="no">いいえ（別途申告の予定なし）</option>
+              <option value="yes">はい（別途確定申告をする）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t4-dependent">ご家族の税法上の扶養（配偶者控除・扶養控除）に入っていますか？</label>
+            <select id="t4-dependent">
+              <option value="yes">はい（扶養に入っている）</option>
+              <option value="no">いいえ</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="t4-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ※本ツール集は「FXをやる資格」認定講座の学習・試算補助ツールです（2026年12月基準）。税務・法務の個別判断は最寄りの税務署・税理士等の専門家および金融庁・国税庁の最新情報をご確認ください。
+  </footer>
+
+  <script>
+    function $(id) { return document.getElementById(id); }
+
+    // タブ切替
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === target));
+      });
+    });
+
+    // TAB 1: 開始前セルフチェック＆詐欺リスク診断
+    $('run-diag-btn').addEventListener('click', () => {
+      const prepBoxes = Array.from(document.querySelectorAll('#prep-checks input[type="checkbox"]'));
+      const dangerBoxes = Array.from(document.querySelectorAll('#danger-checks input[type="checkbox"]'));
+      const checkedCount = prepBoxes.filter((c) => c.checked).length;
+      const missingLessons = prepBoxes.filter((c) => !c.checked).map((c) => c.getAttribute('data-lesson'));
+      const activeDangers = dangerBoxes.filter((c) => c.checked).map((c) => c.getAttribute('data-warn'));
+
+      const out = $('diag-result');
+      out.classList.remove('hidden');
+      out.innerHTML = '';
+
+      const kpi = document.createElement('div');
+      kpi.className = 'kpi-grid';
+      const scorePct = Math.round((checkedCount / prepBoxes.length) * 100);
+      const card1 = document.createElement('div');
+      card1.className = `kpi-card ${checkedCount === 7 ? 'ok' : checkedCount >= 5 ? 'warn' : 'danger'}`;
+      card1.innerHTML = `<div class="kpi-label">取引開始前の準備度</div><div class="kpi-value">${checkedCount} / 7項目（${scorePct}%）</div>`;
+      const card2 = document.createElement('div');
+      card2.className = `kpi-card ${activeDangers.length === 0 ? 'ok' : 'danger'}`;
+      card2.innerHTML = `<div class="kpi-label">危険・詐欺シグナル</div><div class="kpi-value">${activeDangers.length}件 該当</div>`;
+      kpi.appendChild(card1);
+      kpi.appendChild(card2);
+      out.appendChild(kpi);
+
+      if (activeDangers.length > 0) {
+        const dBox = document.createElement('div');
+        dBox.className = 'danger-box';
+        dBox.innerHTML = '<strong>【重大警告】危険サインが検出されました！</strong><br>' +
+          (activeDangers.some((w) => w === 'sns' || w === 'withdraw' || w === 'unreg')
+            ? 'SNS型投資詐欺・無登録営業・違法勧誘の疑いが極めて高い状態です。<strong>これ以上の送金・契約・遠隔操作は直ちに中止</strong>し、金融庁の登録業者一覧・警告リストを確認の上、以下の公的相談窓口へ連絡してください。<br>・消費者ホットライン：<strong>188</strong> ／ 警察相談専用：<strong>#9110</strong>（緊急110番）<br>・金融庁 詐欺的投資相談：<strong>0570-050588</strong>（登録確認 0570-016811）／ 監視委：<strong>0570-00-3581</strong><br>'
+            : '') +
+          (activeDangers.includes('mental')
+            ? 'ディスポジション効果（損切り先送り）の兆候があります。実資金を動かす前に、IFO注文による事前損切り固定を徹底してください（第1・3回参照）。'
+            : '');
+        out.appendChild(dBox);
+      }
+
+      if (checkedCount < 7) {
+        const uniqLessons = Array.from(new Set(missingLessons));
+        const wBox = document.createElement('div');
+        wBox.className = 'warn-box';
+        wBox.textContent = `未完了の項目があります（復習推奨：${uniqLessons.join('、')}）。7項目すべてをクリアしてから少額（1,000通貨等）で開始することを推奨します。`;
+        out.appendChild(wBox);
+      } else if (activeDangers.length === 0) {
+        const okBox = document.createElement('div');
+        okBox.className = 'ok-box';
+        okBox.textContent = '開始前7段階チェックをすべて満たし、危険サインもありません。タブ2・タブ3で資金管理の数値を確認して冷静に運用してください。';
+        out.appendChild(okBox);
+      }
+    });
+
+    // TAB 2: 2%ルール＆ロスカット耐性計算
+    function computeTab2(params) {
+      const { balance, riskPct, pairType, rate, usdjpy, slPips, lcPct, spreadOneWay, tradesPerMonth } = params;
+      const riskAmount = balance * (riskPct / 100);
+      const pipValJpy = pairType === 'jpy' ? 0.01 : 0.0001 * usdjpy;
+      const rawQty = riskAmount / (slPips * pipValJpy);
+      const qty = Math.max(0, Math.floor(rawQty));
+      const notionalJpy = pairType === 'jpy' ? qty * rate : qty * rate * usdjpy;
+      const requiredMargin = notionalJpy * 0.04;
+      const effLev = balance > 0 ? notionalJpy / balance : 0;
+
+      // ロスカット逆行幅（買いポジション想定、クロス円は円幅、ドルストレートはドル幅をJPY換算）
+      const L = lcPct / 100;
+      let fixedMove = null;
+      let realtimeMove = null;
+      if (qty > 0 && balance > requiredMargin * L) {
+        if (pairType === 'jpy') {
+          fixedMove = (balance - requiredMargin * L) / qty;
+          realtimeMove = (balance - 0.04 * L * qty * rate) / (qty * (1 - 0.04 * L));
+        } else {
+          // ドルストレート：価格変動 ΔP_usd あたり損益 = qty * ΔP_usd * usdjpy
+          fixedMove = (balance - requiredMargin * L) / (qty * usdjpy);
+          realtimeMove = (balance - 0.04 * L * qty * rate * usdjpy) / (qty * usdjpy * (1 - 0.04 * L));
+        }
+      }
+
+      const costPerTradeJpy = qty * spreadOneWay * pipValJpy;
+      const annualCostJpy = costPerTradeJpy * tradesPerMonth * 12;
+      const annualCostPct = balance > 0 ? (annualCostJpy / balance) * 100 : 0;
+
+      return {
+        riskAmount, pipValJpy, qty, notionalJpy, requiredMargin, effLev,
+        fixedMove, realtimeMove, costPerTradeJpy, annualCostJpy, annualCostPct
+      };
+    }
+
+    function updateTab2() {
+      const pairType = $('t2-pair-type').value;
+      $('t2-usdjpy-wrap').style.display = pairType === 'usd' ? 'block' : 'none';
+      const slMode = $('t2-sl-mode').value;
+      $('t2-sl-direct-wrap').classList.toggle('hidden', slMode !== 'direct');
+      $('t2-atr-pips-wrap').classList.toggle('hidden', slMode !== 'atr');
+      $('t2-atr-mult-wrap').classList.toggle('hidden', slMode !== 'atr');
+
+      const balance = Math.max(1000, Number($('t2-balance').value) || 0);
+      const riskPct = Math.max(0.1, Number($('t2-risk').value) || 0);
+      const rate = Math.max(0.01, Number($('t2-rate').value) || 0);
+      const usdjpy = Math.max(1, Number($('t2-usdjpy').value) || 150);
+      const slPips = slMode === 'direct'
+        ? Math.max(1, Number($('t2-sl-pips').value) || 1)
+        : Math.max(1, (Number($('t2-atr-pips').value) || 1) * (Number($('t2-atr-mult').value) || 1));
+      const lcPct = Number($('t2-lc-pct').value) || 100;
+      const spreadOneWay = Math.max(0, Number($('t2-spread').value) || 0);
+      const tradesPerMonth = Math.max(0, Number($('t2-trades-mo').value) || 0);
+
+      const res = computeTab2({ balance, riskPct, pairType, rate, usdjpy, slPips, lcPct, spreadOneWay, tradesPerMonth });
+
+      const levClass = res.effLev <= 5 ? 'ok' : res.effLev <= 10 ? 'warn' : 'danger';
+      const unitLabel = pairType === 'jpy' ? '円' : 'ドル';
+      const fmtNum = (n, d = 0) => n.toLocaleString('ja-JP', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+      const out = $('t2-output');
+      out.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">1回の最大許容損失額</div>
+            <div class="kpi-value">${fmtNum(res.riskAmount)} 円</div>
+            <div class="kpi-sub">損切り幅：${fmtNum(slPips, 1)} pips</div>
+          </div>
+          <div class="kpi-card ok">
+            <div class="kpi-label">2%ルール適正数量</div>
+            <div class="kpi-value">${fmtNum(res.qty)} 通貨</div>
+            <div class="kpi-sub">約 ${fmtNum(res.qty / 10000, 2)} 万通貨（1万通貨単位なら ${Math.floor(res.qty / 10000)}Lot / 千通貨なら ${Math.floor(res.qty / 1000)}Lot）</div>
+          </div>
+          <div class="kpi-card ${levClass}">
+            <div class="kpi-label">実効レバレッジ</div>
+            <div class="kpi-value">${fmtNum(res.effLev, 2)} 倍</div>
+            <div class="kpi-sub">${res.effLev <= 5 ? '適正水準（推奨3〜5倍以下）' : res.effLev <= 10 ? 'やや高め（急変注意）' : '危険水準（損切り幅か資金を見直し）'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">強制ロスカット耐性（維持率${lcPct}%）</div>
+            <div class="kpi-value">${res.fixedMove !== null ? fmtNum(res.fixedMove, pairType === 'jpy' ? 2 : 4) + ' ' + unitLabel : '維持率不足'}</div>
+            <div class="kpi-sub">${res.realtimeMove !== null ? 'リアルタイム変動式：約 ' + fmtNum(res.realtimeMove, pairType === 'jpy' ? 2 : 4) + ' ' + unitLabel : '必要証拠金 ' + fmtNum(res.requiredMargin) + '円'}</div>
+          </div>
+          <div class="kpi-card ${res.annualCostPct >= 10 ? 'danger' : res.annualCostPct >= 3 ? 'warn' : ''}">
+            <div class="kpi-label">年間取引コスト目安</div>
+            <div class="kpi-value">${fmtNum(res.annualCostJpy)} 円 / 年</div>
+            <div class="kpi-sub">元本の ${fmtNum(res.annualCostPct, 1)}%（1回あたり ${fmtNum(res.costPerTradeJpy, 1)}円）</div>
+          </div>
+        </div>
+      `;
+    }
+
+    ['t2-balance', 't2-risk', 't2-pair-type', 't2-rate', 't2-usdjpy', 't2-sl-mode', 't2-sl-pips', 't2-atr-pips', 't2-atr-mult', 't2-lc-pct', 't2-spread', 't2-trades-mo'].forEach((id) => {
+      $(id).addEventListener('input', updateTab2);
+      $(id).addEventListener('change', updateTab2);
+    });
+
+    // TAB 3: 期待値・バルサラ破産確率・DD回復
+    function calcBalsaraRuin(winProb, rr, riskFrac) {
+      const exp = winProb * rr - (1 - winProb);
+      if (exp <= 0) return 1.0;
+      if (riskFrac <= 0) return 0.0;
+      if (riskFrac >= 1) return 1 - winProb;
+      // 方程式 f(x) = p * x^(1 + rr) + (1 - p) - x = 0 の (0, 1) 内解を二分法で求める
+      let lo = 1e-12;
+      let hi = 1 - 1e-12;
+      for (let i = 0; i < 90; i++) {
+        const mid = (lo + hi) / 2;
+        const val = winProb * Math.pow(mid, 1 + rr) + (1 - winProb) - mid;
+        if (val > 0) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      const xStar = (lo + hi) / 2;
+      return Math.min(1, Math.max(0, Math.pow(xStar, 1 / riskFrac)));
+    }
+
+    function computeTab3(params) {
+      const { winratePct, rr, riskPct, slPips, frictionPips, ddPct } = params;
+      const p = winratePct / 100;
+      const f = riskPct / 100;
+      const theoExp = p * rr - (1 - p);
+      const theoBreakeven = 1 / (1 + rr);
+
+      const effProfitPips = slPips * rr - frictionPips;
+      const effLossPips = slPips + frictionPips;
+      const effRr = effLossPips > 0 ? Math.max(0, effProfitPips / effLossPips) : 0;
+      const effExp = p * effRr - (1 - p);
+      const effBreakeven = effRr > 0 ? 1 / (1 + effRr) : 1;
+
+      const ruinTheo = calcBalsaraRuin(p, rr, f);
+      const ruinEff = effRr > 0 ? calcBalsaraRuin(p, effRr, f) : 1.0;
+      const dd = ddPct / 100;
+      const recoveryPct = dd < 1 ? (dd / (1 - dd)) * 100 : Infinity;
+
+      return { theoExp, theoBreakeven, effRr, effExp, effBreakeven, ruinTheo, ruinEff, recoveryPct };
+    }
+
+    function updateTab3() {
+      const winratePct = Math.min(99, Math.max(1, Number($('t3-winrate').value) || 40));
+      const rr = Math.max(0.1, Number($('t3-rr').value) || 2.0);
+      const riskPct = Math.min(50, Math.max(0.1, Number($('t3-risk').value) || 2.0));
+      const slPips = Math.max(1, Number($('t3-sl').value) || 30);
+      const frictionPips = Math.max(0, Number($('t3-friction').value) || 0);
+      const ddPct = Math.min(99, Math.max(1, Number($('t3-dd').value) || 20));
+
+      const r = computeTab3({ winratePct, rr, riskPct, slPips, frictionPips, ddPct });
+      const fmt = (n, d = 2) => n.toLocaleString('ja-JP', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+      const ruinClass = (prob) => prob <= 0.01 ? 'ok' : prob <= 0.05 ? 'warn' : 'danger';
+
+      $('t3-output').innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card ${r.theoExp > 0 ? 'ok' : 'danger'}">
+            <div class="kpi-label">理論期待値（コスト前）</div>
+            <div class="kpi-value">${r.theoExp >= 0 ? '+' : ''}${fmt(r.theoExp, 3)} R</div>
+            <div class="kpi-sub">理論損益分岐勝率：${fmt(r.theoBreakeven * 100, 1)}%</div>
+          </div>
+          <div class="kpi-card ${r.effExp > 0 ? 'ok' : 'danger'}">
+            <div class="kpi-label">実効期待値（コスト考慮後）</div>
+            <div class="kpi-value">${r.effExp >= 0 ? '+' : ''}${fmt(r.effExp, 3)} R</div>
+            <div class="kpi-sub">実効RR：${fmt(r.effRr, 2)} ／ 必要勝率：${fmt(r.effBreakeven * 100, 1)}%</div>
+          </div>
+          <div class="kpi-card ${ruinClass(r.ruinTheo)}">
+            <div class="kpi-label">バルサラ破産確率（理論）</div>
+            <div class="kpi-value">${fmt(r.ruinTheo * 100, 2)}%</div>
+            <div class="kpi-sub">コスト込の破産確率：<strong>${fmt(r.ruinEff * 100, 2)}%</strong></div>
+          </div>
+          <div class="kpi-card ${r.recoveryPct >= 100 ? 'danger' : r.recoveryPct >= 25 ? 'warn' : ''}">
+            <div class="kpi-label">DD ${fmt(ddPct, 0)}% の回復必要利益率</div>
+            <div class="kpi-value">+${fmt(r.recoveryPct, 1)}%</div>
+            <div class="kpi-sub">残高を100%へ戻すための目標利回り</div>
+          </div>
+        </div>
+      `;
+    }
+
+    ['t3-winrate', 't3-rr', 't3-risk', 't3-sl', 't3-friction', 't3-dd'].forEach((id) => {
+      $(id).addEventListener('input', updateTab3);
+    });
+
+    // TAB 4: 2026年税制＆扶養チェッカー
+    function computeTab4(params) {
+      const { broker, status, fxIncome, otherIncome, otherReturn, dependent } = params;
+      const totalIncome = otherIncome + Math.max(0, fxIncome);
+
+      // 2026年（令和8年分）所得税基礎控除（合計所得金額基準）
+      let basicDeduction2026 = 0;
+      if (totalIncome <= 4890000) basicDeduction2026 = 1040000;
+      else if (totalIncome <= 6550000) basicDeduction2026 = 670000;
+      else if (totalIncome <= 23500000) basicDeduction2026 = 620000;
+      else if (totalIncome <= 24000000) basicDeduction2026 = 480000;
+      else if (totalIncome <= 24500000) basicDeduction2026 = 320000;
+      else if (totalIncome <= 25000000) basicDeduction2026 = 160000;
+      else basicDeduction2026 = 0;
+
+      const residentBasicDeduction = 430000;
+
+      let incomeTaxNeed = '';
+      let residentTaxNeed = '';
+      let estTaxText = '';
+
+      if (fxIncome <= 0) {
+        incomeTaxNeed = broker === 'domestic' ? '原則不要（ただし3年繰越控除のため連続確定申告を強く推奨）' : '原則不要（海外FXは繰越控除不可）';
+        residentTaxNeed = 'FX分の住民税課税なし';
+        estTaxText = '0円';
+      } else if (status === 'salary') {
+        if (fxIncome > 200000) {
+          incomeTaxNeed = '必要（給与以外の所得が年20万円超）';
+        } else if (otherReturn === 'yes') {
+          incomeTaxNeed = '必要（医療費控除等で確定申告を行う場合、20万円以下でも全額申告必須）';
+        } else {
+          incomeTaxNeed = '所得税の確定申告は不要（20万円特例対象）';
+        }
+        residentTaxNeed = '必要（住民税には20万円申告不要の特例がないため原則申告）';
+      } else {
+        // 非給与所得者
+        if (totalIncome > basicDeduction2026) {
+          incomeTaxNeed = `必要（合計所得 ${totalIncome.toLocaleString()}円 ＞ 2026年基礎控除 ${basicDeduction2026.toLocaleString()}円）`;
+        } else {
+          incomeTaxNeed = `原則不要（合計所得が2026年所得税基礎控除 ${basicDeduction2026.toLocaleString()}円以下のため）`;
+        }
+        if (totalIncome > residentBasicDeduction) {
+          residentTaxNeed = `必要（合計所得 ${totalIncome.toLocaleString()}円 ＞ 住民税基礎控除 430,000円。所得税0円でも住民税が発生します）`;
+        } else {
+          residentTaxNeed = '原則不要（住民税基礎控除43万円以下）';
+        }
+      }
+
+      if (fxIncome > 0) {
+        if (broker === 'domestic') {
+          const taxable = status === 'nonsalary' ? Math.max(0, fxIncome - Math.max(0, basicDeduction2026 - otherIncome)) : fxIncome;
+          const resTaxable = status === 'nonsalary' ? Math.max(0, fxIncome - Math.max(0, residentBasicDeduction - otherIncome)) : fxIncome;
+          const est = Math.round(taxable * 0.15315 + resTaxable * 0.05);
+          estTaxText = `約 ${est.toLocaleString()} 円（国内一律 20.315% 基準の概算）`;
+        } else {
+          estTaxText = '総合課税（他の所得と合算し超過累進15〜55%相当が適用。繰越控除不可）';
+        }
+      }
+
+      const overFuyou62 = dependent === 'yes' && totalIncome > 620000;
+
+      return { totalIncome, basicDeduction2026, residentBasicDeduction, incomeTaxNeed, residentTaxNeed, estTaxText, overFuyou62 };
+    }
+
+    function updateTab4() {
+      const broker = $('t4-broker').value;
+      const status = $('t4-status').value;
+      const fxIncome = Number($('t4-fx-income').value) || 0;
+      const otherIncome = Math.max(0, Number($('t4-other-income').value) || 0);
+      const otherReturn = $('t4-other-return').value;
+      const dependent = $('t4-dependent').value;
+
+      const r = computeTab4({ broker, status, fxIncome, otherIncome, otherReturn, dependent });
+      const out = $('t4-output');
+
+      out.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">合計所得金額の目安</div>
+            <div class="kpi-value">${r.totalIncome.toLocaleString()} 円</div>
+            <div class="kpi-sub">2026年所得税基礎控除：${r.basicDeduction2026.toLocaleString()}円 ／ 住民税：430,000円</div>
+          </div>
+          <div class="kpi-card ${fxIncome > 0 ? 'warn' : 'ok'}">
+            <div class="kpi-label">所得税・住民税申告の判定</div>
+            <div class="kpi-value" style="font-size:1.05rem; line-height:1.4;">${r.incomeTaxNeed}</div>
+            <div class="kpi-sub"><strong>住民税：</strong>${r.residentTaxNeed}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">概算税額の目安（参考）</div>
+            <div class="kpi-value" style="font-size:1.08rem; line-height:1.4;">${r.estTaxText}</div>
+            <div class="kpi-sub">※他の所得控除により変動します</div>
+          </div>
+          <div class="kpi-card ${r.overFuyou62 ? 'danger' : 'ok'}">
+            <div class="kpi-label">税法上の扶養判定（62万円の壁）</div>
+            <div class="kpi-value" style="font-size:1.1rem;">${dependent === 'no' ? '対象外（本人申告）' : r.overFuyou62 ? '扶養62万円 超過！' : '62万円以内'}</div>
+            <div class="kpi-sub">${r.overFuyou62 ? '配偶者控除・扶養控除から外れ、家族の税金が増えます。健康保険の扶養も別途確認してください。' : '税法上の合計所得基準（62万円）はクリア。健保扶養は収入基準が別途あります。'}</div>
+          </div>
+        </div>
+        <div class="${broker === 'overseas' ? 'danger-box' : 'note-box'}" style="margin-top:14px;">
+          ${broker === 'overseas'
+            ? '<strong>海外FXの税務注意：</strong>海外未登録業者の利益は総合課税（累進課税）となり、損失の3年繰越控除も使えません。未出金の確定利益も課税対象（決済日TTM換算）であり、CRSによる口座情報共有の対象です。'
+            : '<strong>今後の予定注記：</strong>令和9年（2027年）1月1日以後の所得からは復興特別所得税1.1%・防衛特別所得税1%への見直しが予定されています。損失の年は翌年以降3年間相殺できるよう、取引ゼロの年も含め連続して確定申告してください。'}
+        </div>
+      `;
+    }
+
+    ['t4-broker', 't4-status', 't4-fx-income', 't4-other-income', 't4-other-return', 't4-dependent'].forEach((id) => {
+      $(id).addEventListener('input', updateTab4);
+      $(id).addEventListener('change', updateTab4);
+    });
+
+    // 初期計算
+    updateTab2();
+    updateTab3();
+    updateTab4();
+  </script>
+</body>
+</html>
