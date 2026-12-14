@@ -65,7 +65,7 @@
 
     .tabs-nav {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
     }
@@ -81,6 +81,10 @@
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
+    }
+
+    .tab-btn.tab-bonus {
+      border-color: var(--gold);
     }
 
     .tab-btn:hover {
@@ -310,12 +314,296 @@
       color: var(--muted);
       text-align: center;
     }
+
+    /* ── TAB 5: 相場環境＆テクニカル診断（おまけ） ── */
+    .fxr-wrap {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 14px;
+      border-radius: 12px;
+      padding: 16px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .fxr-wrap *, .fxr-wrap *::before, .fxr-wrap *::after { box-sizing: border-box; }
+
+    .fxr-theme-dark {
+      background: #0d1117;
+      color: #e6edf3;
+      border: 1px solid #21262d;
+    }
+    .fxr-theme-dark .fxr-header { border-bottom-color: #21262d; }
+    .fxr-theme-dark .fxr-live { color: #8b949e; }
+    .fxr-theme-dark .fxr-toolbar { background: #161b22; border-color: #21262d; }
+    .fxr-theme-dark .fxr-btn,
+    .fxr-theme-dark .fxr-select { background: #0d1117; color: #e6edf3; border-color: #30363d; }
+    .fxr-theme-dark .fxr-btn:hover { border-color: #58a6ff; }
+    .fxr-theme-dark .fxr-btn.active { background: #1f2d3d; color: #79c0ff; border-color: #388bfd; }
+    .fxr-theme-dark .fxr-tab { border-color: #30363d; color: #8b949e; background: transparent; }
+    .fxr-theme-dark .fxr-tab:hover { border-color: #484f58; color: #e6edf3; }
+    .fxr-theme-dark .fxr-tab.active { background: #1f2d3d; color: #79c0ff; border-color: #388bfd; }
+    .fxr-theme-dark .fxr-sym { color: #8b949e; }
+    .fxr-theme-dark .fxr-chart-box,
+    .fxr-theme-dark .fxr-signal-bar,
+    .fxr-theme-dark .fxr-theory-panel,
+    .fxr-theme-dark .fxr-ind-card { background: #161b22; border-color: #21262d; }
+    .fxr-theme-dark .fxr-chart-title,
+    .fxr-theme-dark .fxr-ind-name,
+    .fxr-theme-dark .fxr-theory-label { color: #8b949e; }
+    .fxr-theme-dark .fxr-sb-label { color: #8b949e; }
+    .fxr-theme-dark .fxr-sb-meter { background: #21262d; }
+    .fxr-theme-dark .fxr-course-note { background: #121d2f; border-color: #264166; color: #dbeafe; }
+    .fxr-theme-dark .fxr-signal-log { background: #0d1117; border-color: #21262d; }
+    .fxr-theme-dark .fxr-log-item { border-bottom-color: #21262d; }
+    .fxr-theme-dark .fxr-tooltip { background: rgba(13, 17, 23, 0.94); border-color: #30363d; color: #e6edf3; }
+    .fxr-theme-dark .fxr-disclaimer { color: #8b949e; border-top-color: #21262d; }
+
+    .fxr-theme-light {
+      background: #ffffff;
+      color: #1a1a2e;
+      border: 1px solid #e2e8f0;
+    }
+    .fxr-theme-light .fxr-header { border-bottom-color: #e2e8f0; }
+    .fxr-theme-light .fxr-live { color: #64748b; }
+    .fxr-theme-light .fxr-toolbar { background: #f8fafc; border-color: #e2e8f0; }
+    .fxr-theme-light .fxr-btn,
+    .fxr-theme-light .fxr-select { background: #ffffff; color: #1a1a2e; border-color: #cbd5e1; }
+    .fxr-theme-light .fxr-btn:hover { border-color: #3b82f6; }
+    .fxr-theme-light .fxr-btn.active { background: #eff6ff; color: #1d4ed8; border-color: #3b82f6; }
+    .fxr-theme-light .fxr-tab { border-color: #e2e8f0; color: #64748b; background: transparent; }
+    .fxr-theme-light .fxr-tab:hover { border-color: #94a3b8; color: #1a1a2e; }
+    .fxr-theme-light .fxr-tab.active { background: #eff6ff; color: #1d4ed8; border-color: #3b82f6; }
+    .fxr-theme-light .fxr-sym { color: #64748b; }
+    .fxr-theme-light .fxr-chart-box,
+    .fxr-theme-light .fxr-signal-bar,
+    .fxr-theme-light .fxr-theory-panel,
+    .fxr-theme-light .fxr-ind-card { background: #f8fafc; border-color: #e2e8f0; }
+    .fxr-theme-light .fxr-chart-title,
+    .fxr-theme-light .fxr-ind-name,
+    .fxr-theme-light .fxr-theory-label { color: #64748b; }
+    .fxr-theme-light .fxr-sb-label { color: #64748b; }
+    .fxr-theme-light .fxr-sb-meter { background: #e2e8f0; }
+    .fxr-theme-light .fxr-course-note { background: #eef3f9; border-color: #bfd3ea; color: #13294b; }
+    .fxr-theme-light .fxr-signal-log { background: #ffffff; border-color: #e2e8f0; }
+    .fxr-theme-light .fxr-log-item { border-bottom-color: #f1f5f9; }
+    .fxr-theme-light .fxr-tooltip { background: rgba(255, 255, 255, 0.96); border-color: #cbd5e1; color: #1a1a2e; }
+    .fxr-theme-light .fxr-disclaimer { color: #64748b; border-top-color: #e2e8f0; }
+
+    .fxr-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid;
+    }
+    .fxr-logo { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .fxr-bonus-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #ffffff;
+    }
+    .fxr-header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .fxr-live { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+    .fxr-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #238636;
+      animation: fxr-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes fxr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .fxr-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .fxr-mode-group, .fxr-sim-controls, .fxr-real-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .fxr-btn, .fxr-select {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fxr-notice {
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      color: #f59e0b;
+    }
+    .fxr-theme-light .fxr-notice { color: #92400e; background: #fffbeb; border-color: #d97706; }
+
+    .fxr-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .fxr-tab {
+      padding: 6px 13px;
+      border-radius: 6px;
+      border: 1px solid;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .fxr-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .fxr-price-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .fxr-sym { font-size: 12px; font-family: "SF Mono", Consolas, monospace; font-weight: 700; }
+    .fxr-pval { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .fxr-pchg { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 4px; }
+    .fxr-up { color: #3fb950; background: rgba(63, 185, 80, 0.14); }
+    .fxr-dn { color: #f85149; background: rgba(248, 81, 73, 0.14); }
+    .fxr-theme-light .fxr-up { color: #15803d; background: #dcfce7; }
+    .fxr-theme-light .fxr-dn { color: #b91c1c; background: #fee2e2; }
+    .fxr-sync-btn {
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--gold);
+      background: rgba(176, 132, 50, 0.18);
+      color: #f5d08a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fxr-theme-light .fxr-sync-btn { color: #785312; background: #fef3c7; }
+    .fxr-sync-btn:hover { background: var(--gold); color: #ffffff; }
+
+    .fxr-charts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .fxr-chart-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fxr-chart-box { border: 1px solid; border-radius: 8px; padding: 10px 10px 6px; position: relative; }
+    .fxr-chart-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .fxr-chart-title { font-size: 10px; font-family: "SF Mono", Consolas, monospace; letter-spacing: 0.04em; font-weight: 700; }
+    .fxr-legend { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fxr-li { display: flex; align-items: center; gap: 4px; font-size: 10px; opacity: 0.85; }
+    .fxr-li::before { content: ""; display: inline-block; width: 10px; height: 2px; border-radius: 1px; background: var(--c); }
+    .fxr-canvas-wrap { position: relative; width: 100%; }
+    .fxr-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+    .fxr-tooltip {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      padding: 6px 9px;
+      border: 1px solid;
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.45;
+      pointer-events: none;
+      z-index: 5;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .fxr-signal-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    .fxr-sb-label { font-size: 11px; white-space: nowrap; }
+    .fxr-sb-score { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 52px; }
+    .fxr-sb-meter { flex: 1; height: 7px; border-radius: 4px; overflow: hidden; }
+    .fxr-sb-fill { height: 100%; border-radius: 4px; transition: width 0.35s ease, background 0.35s ease; }
+    .fxr-sb-verdict { font-size: 13px; font-weight: 700; min-width: 110px; text-align: right; }
+
+    .fxr-theory-panel { border: 1px solid; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+    .fxr-theory-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; }
+    .fxr-phase-badge { padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #ffffff; }
+    .fxr-theory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .fxr-theory-item { display: flex; flex-direction: column; gap: 3px; }
+    .fxr-theory-label { font-size: 10px; }
+    .fxr-theory-val { font-size: 13px; font-weight: 700; }
+
+    .fxr-ind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .fxr-ind-card { border: 1px solid; border-radius: 8px; padding: 8px 10px; text-align: center; }
+    .fxr-ind-name { font-size: 10px; margin-bottom: 4px; font-family: "SF Mono", Consolas, monospace; }
+    .fxr-ind-val { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+    .fxr-ind-badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 3px; }
+    .fxr-b-buy { background: rgba(63, 185, 80, 0.16); color: #3fb950; }
+    .fxr-b-sell { background: rgba(248, 81, 73, 0.16); color: #f85149; }
+    .fxr-b-neutral { background: rgba(139, 148, 158, 0.15); color: #8b949e; }
+    .fxr-theme-light .fxr-b-buy { background: #dcfce7; color: #15803d; }
+    .fxr-theme-light .fxr-b-sell { background: #fee2e2; color: #b91c1c; }
+
+    .fxr-course-note {
+      border: 1px solid;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .fxr-log-title { font-size: 11px; font-weight: 700; opacity: 0.75; margin-bottom: 6px; }
+    .fxr-signal-log { border: 1px solid; border-radius: 8px; max-height: 180px; overflow-y: auto; font-size: 12px; }
+    .fxr-log-empty { padding: 18px; text-align: center; opacity: 0.55; }
+    .fxr-log-item { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-bottom: 1px solid; }
+    .fxr-log-item:last-child { border-bottom: none; }
+    .fxr-log-time { font-size: 10px; opacity: 0.7; font-family: "SF Mono", Consolas, monospace; white-space: nowrap; }
+    .fxr-log-badge { padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; white-space: nowrap; color: #ffffff; }
+    .fxr-log-msg { flex: 1; }
+
+    .fxr-disclaimer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid;
+      font-size: 11px;
+      line-height: 1.55;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fxr-breakout-flash { animation: fxr-flash 0.9s ease-in-out 2 alternate; }
+    @keyframes fxr-flash {
+      from { box-shadow: 0 0 0 rgba(56, 139, 253, 0); }
+      to { box-shadow: 0 0 18px rgba(56, 139, 253, 0.55); }
+    }
+
+    @media (max-width: 640px) {
+      .fxr-chart-sub { grid-template-columns: 1fr; }
+      .fxr-theory-grid { grid-template-columns: repeat(2, 1fr); }
+      .fxr-ind-grid { grid-template-columns: repeat(2, 1fr); }
+      .fxr-pval { font-size: 22px; }
+      .fxr-signal-bar { flex-wrap: wrap; }
+      .fxr-sb-verdict { min-width: auto; text-align: left; }
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>「FXをやる資格」認定講座 公式便利ツール集</h1>
-    <p>開始前セルフチェック・2%ルール適正ロット計算・バルサラ破産確率・2026年税制チェッカー（ブラウザ完結）</p>
+    <p>開始前セルフチェック・2%ルール適正ロット計算・バルサラ破産確率・2026年税制チェッカー・【おまけ】相場環境＆テクニカル診断（ブラウザ完結）</p>
   </header>
 
   <main>
@@ -324,6 +612,7 @@
       <button type="button" class="tab-btn" data-tab="tab2">2. 2%ルール＆ロスカット耐性</button>
       <button type="button" class="tab-btn" data-tab="tab3">3. 期待値・破産確率・DD回復</button>
       <button type="button" class="tab-btn" data-tab="tab4">4. 2026年FX税制＆扶養チェッカー</button>
+      <button type="button" class="tab-btn tab-bonus" data-tab="tab5">5. 相場環境＆テクニカル診断（おまけ）</button>
     </nav>
 
     <!-- TAB 1 -->
@@ -533,6 +822,152 @@
         <div id="t4-output"></div>
       </div>
     </section>
+
+    <!-- TAB 5: おまけツール（相場環境＆テクニカル診断レーダー） -->
+    <section id="tab5" class="tab-panel">
+      <div class="card">
+        <h2>5. 相場環境＆テクニカル診断レーダー【おまけ】（第5〜8回対応）</h2>
+        <div class="note-box">
+          第5〜8回で学んだ「ダウ理論（方向）」「グランビル8法則（仕掛ける場所）」「ボリンジャーバンド±2σ/±3σ（ファットテール警戒）」「ATR(14)（値動きの大きさ）」を1画面に統合した学習用ダッシュボードです。実為替日足（ECB公表値）または5分足風シミュレーターで相場構造を確認し、そのままタブ2の2%ルール計算へATRを取り込めます。
+        </div>
+
+        <div class="fxr-wrap fxr-theme-dark" id="fxr-wrap">
+          <div class="fxr-header">
+            <div class="fxr-logo">
+              <span>FX 相場環境＆テクニカル診断レーダー</span>
+              <span class="fxr-bonus-pill">おまけ機能</span>
+            </div>
+            <div class="fxr-header-right">
+              <span class="fxr-live"><span class="fxr-dot" id="fxr-dot"></span><span id="fxr-status">待機中</span></span>
+              <button type="button" class="fxr-btn" id="fxr-theme-toggle">☀ ライト表示</button>
+            </div>
+          </div>
+
+          <div class="fxr-toolbar">
+            <div class="fxr-mode-group">
+              <button type="button" class="fxr-btn active" id="fxr-mode-real" data-mode="real">実データ（日足・ECB）</button>
+              <button type="button" class="fxr-btn" id="fxr-mode-sim" data-mode="sim">練習シミュレーター（5分足風）</button>
+            </div>
+            <div class="fxr-real-controls" id="fxr-real-controls">
+              <button type="button" class="fxr-btn" id="fxr-refresh-btn">↻ 最新レート再取得</button>
+            </div>
+            <div class="fxr-sim-controls hidden" id="fxr-sim-controls">
+              <select class="fxr-select" id="fxr-sim-scenario" aria-label="シミュレーションシナリオ">
+                <option value="random">シナリオ：ランダム変動</option>
+                <option value="uptrend">シナリオ：上昇トレンド＋押し目</option>
+                <option value="downtrend">シナリオ：下降トレンド＋戻り</option>
+                <option value="range">シナリオ：レンジ（BB収縮）</option>
+                <option value="spike">シナリオ：±3σ急変（ファットテール）</option>
+              </select>
+              <button type="button" class="fxr-btn" id="fxr-sim-play">▶ 再生</button>
+              <button type="button" class="fxr-btn" id="fxr-sim-step">⏭ 1本進める</button>
+              <button type="button" class="fxr-btn" id="fxr-sim-reset">↺ リセット</button>
+              <button type="button" class="fxr-btn" id="fxr-sim-speed">速度 1x</button>
+            </div>
+          </div>
+
+          <div class="fxr-notice hidden" id="fxr-notice"></div>
+
+          <div class="fxr-tabs" id="fxr-tabs"></div>
+
+          <div class="fxr-price-row">
+            <div class="fxr-price-left">
+              <span class="fxr-sym" id="fxr-sym">USD/JPY</span>
+              <span class="fxr-pval" id="fxr-pval">-</span>
+              <span class="fxr-pchg fxr-up" id="fxr-pchg">-</span>
+            </div>
+            <button type="button" class="fxr-sync-btn" id="fxr-sync-tab2">このレート＆ATRをタブ2（2%ルール計算）へ反映 →</button>
+          </div>
+
+          <div class="fxr-charts">
+            <div class="fxr-chart-box">
+              <div class="fxr-chart-header">
+                <span class="fxr-chart-title" id="fxr-main-title">PRICE · EMA20/50 · BOLLINGER BANDS (±2σ/±3σ) · PIVOT LINE</span>
+                <span class="fxr-legend">
+                  <span class="fxr-li" style="--c:#79c0ff">レート</span>
+                  <span class="fxr-li" style="--c:#ffa657">EMA20</span>
+                  <span class="fxr-li" style="--c:#f85149">EMA50</span>
+                  <span class="fxr-li" style="--c:#bf91f3">BB±2σ/3σ</span>
+                  <span class="fxr-li" style="--c:#3fb950">支持/抵抗線</span>
+                </span>
+              </div>
+              <div class="fxr-canvas-wrap" style="height:220px">
+                <canvas id="fxr-price"></canvas>
+                <div class="fxr-tooltip hidden" id="fxr-tooltip"></div>
+              </div>
+            </div>
+            <div class="fxr-chart-sub">
+              <div class="fxr-chart-box">
+                <div class="fxr-chart-header">
+                  <span class="fxr-chart-title">RSI (14) ― 過熱感（70/30目安）</span>
+                </div>
+                <div class="fxr-canvas-wrap" style="height:105px">
+                  <canvas id="fxr-rsi"></canvas>
+                </div>
+              </div>
+              <div class="fxr-chart-box">
+                <div class="fxr-chart-header">
+                  <span class="fxr-chart-title">MACD (12, 26, 9) ― モメンタム推移</span>
+                </div>
+                <div class="fxr-canvas-wrap" style="height:105px">
+                  <canvas id="fxr-macd"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fxr-signal-bar">
+            <div>
+              <div class="fxr-sb-label">複合相場環境スコア</div>
+              <div class="fxr-sb-score" id="fxr-score">-</div>
+            </div>
+            <div class="fxr-sb-meter"><div class="fxr-sb-fill" id="fxr-meter"></div></div>
+            <div class="fxr-sb-verdict" id="fxr-verdict">-</div>
+          </div>
+
+          <div class="fxr-theory-panel">
+            <div class="fxr-theory-header">
+              <span>相場構造・3軸診断（ダウ理論 × レンジ × ±3σ異常値 × ATR）</span>
+              <span class="fxr-phase-badge" id="fxr-market-phase">-</span>
+            </div>
+            <div class="fxr-theory-grid">
+              <div class="fxr-theory-item">
+                <div class="fxr-theory-label">ダウ理論構造（方向）</div>
+                <div class="fxr-theory-val" id="fxr-dow-status">-</div>
+              </div>
+              <div class="fxr-theory-item">
+                <div class="fxr-theory-label">レンジ / ボラティリティ判定</div>
+                <div class="fxr-theory-val" id="fxr-range-status">-</div>
+              </div>
+              <div class="fxr-theory-item">
+                <div class="fxr-theory-label">±3σ 異常値（ファットテール）</div>
+                <div class="fxr-theory-val" id="fxr-wemof-status">-</div>
+              </div>
+              <div class="fxr-theory-item">
+                <div class="fxr-theory-label" id="fxr-atr-label">ATR(14)（値動きの目安）</div>
+                <div class="fxr-theory-val" id="fxr-atr-status">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fxr-ind-grid" id="fxr-ind-grid"></div>
+
+          <div class="fxr-course-note" id="fxr-course-note">
+            相場データを読み込み中です...
+          </div>
+
+          <div class="fxr-log-title">テクニカル・イベント履歴（ピボットライン突破・グランビル8法則・±3σ警戒）</div>
+          <div class="fxr-signal-log" id="fxr-signal-log">
+            <div class="fxr-log-empty">シグナル待機中...</div>
+          </div>
+
+          <div class="fxr-disclaimer">
+            <span id="fxr-updated">データ状態：初期化前</span>
+            <span>※本機能は第5〜8回の教育・学習用シミュレーション＆テクニカル表示であり、特定通貨の売買推奨や投資助言を行うものではありません。</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -543,11 +978,19 @@
     function $(id) { return document.getElementById(id); }
 
     // タブ切替
+    function switchTab(target) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === target));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === target));
+      if (target === 'tab5') {
+        FXRadar.onActivate();
+      } else {
+        FXRadar.onDeactivate();
+      }
+    }
+
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab');
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === target));
+        switchTab(btn.getAttribute('data-tab'));
       });
     });
 
@@ -898,10 +1341,1249 @@
       $(id).addEventListener('change', updateTab4);
     });
 
+    // TAB 5: 相場環境＆テクニカル診断レーダー（おまけ）
+    const FXR_PAIRS = {
+      usdjpy: { from: 'USD', to: 'JPY', label: 'USD/JPY', sub: '米ドル/円', type: 'jpy', dec: 2, pip: 0.01, base: 161.20 },
+      eurjpy: { from: 'EUR', to: 'JPY', label: 'EUR/JPY', sub: 'ユーロ/円', type: 'jpy', dec: 2, pip: 0.01, base: 170.50 },
+      gbpjpy: { from: 'GBP', to: 'JPY', label: 'GBP/JPY', sub: '英ポンド/円', type: 'jpy', dec: 2, pip: 0.01, base: 204.80 },
+      audjpy: { from: 'AUD', to: 'JPY', label: 'AUD/JPY', sub: '豪ドル/円', type: 'jpy', dec: 2, pip: 0.01, base: 104.20 },
+      eurusd: { from: 'EUR', to: 'USD', label: 'EUR/USD', sub: 'ユーロ/米ドル', type: 'usd', dec: 4, pip: 0.0001, base: 1.0580 }
+    };
+
+    function fxrEma(closes, period) {
+      if (!closes || closes.length === 0) return [];
+      if (closes.length === 1) return [closes[0]];
+      const k = 2 / (period + 1);
+      const out = [closes[0]];
+      for (let i = 1; i < closes.length; i++) {
+        out.push(closes[i] * k + out[i - 1] * (1 - k));
+      }
+      return out;
+    }
+
+    function fxrRsi(closes, period = 14) {
+      if (!closes || closes.length < period + 2) {
+        return new Array((closes || []).length).fill(null);
+      }
+      const out = new Array(period).fill(null);
+      let avgGain = 0;
+      let avgLoss = 0;
+      for (let i = 1; i <= period; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) avgGain += diff;
+        else avgLoss += -diff;
+      }
+      avgGain /= period;
+      avgLoss /= period;
+      out.push(avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss));
+      for (let i = period + 1; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        const g = diff > 0 ? diff : 0;
+        const l = diff < 0 ? -diff : 0;
+        avgGain = (avgGain * (period - 1) + g) / period;
+        avgLoss = (avgLoss * (period - 1) + l) / period;
+        out.push(avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss));
+      }
+      return out;
+    }
+
+    function fxrMacd(closes, fast = 12, slow = 26, sig = 9) {
+      if (!closes || closes.length < slow + sig) {
+        const n = (closes || []).length;
+        return { line: new Array(n).fill(null), signal: new Array(n).fill(null), hist: new Array(n).fill(null) };
+      }
+      const ef = fxrEma(closes, fast);
+      const es = fxrEma(closes, slow);
+      const line = ef.map((v, i) => v - es[i]);
+      const sigSlice = fxrEma(line.slice(slow - 1), sig);
+      const signal = new Array(slow - 1).fill(null).concat(sigSlice);
+      const hist = line.map((v, i) => (signal[i] != null ? v - signal[i] : null));
+      return { line, signal, hist };
+    }
+
+    function fxrBb(closes, period = 20, m = 2, m2 = 3) {
+      const mid = [], u = [], l = [], u3 = [], l3 = [];
+      if (!closes) return { mid, u, l, u3, l3 };
+      for (let i = 0; i < closes.length; i++) {
+        if (i < period - 1) {
+          mid.push(null); u.push(null); l.push(null); u3.push(null); l3.push(null);
+          continue;
+        }
+        const slice = closes.slice(i - period + 1, i + 1);
+        const mean = slice.reduce((a, b) => a + b, 0) / period;
+        const variance = slice.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / period;
+        const sd = Math.sqrt(variance);
+        mid.push(mean);
+        u.push(mean + m * sd);
+        l.push(mean - m * sd);
+        u3.push(mean + m2 * sd);
+        l3.push(mean - m2 * sd);
+      }
+      return { mid, u, l, u3, l3 };
+    }
+
+    function fxrAtr(highs, lows, closes, period = 14) {
+      if (!closes || closes.length < period + 1) {
+        return new Array((closes || []).length).fill(null);
+      }
+      const tr = [0];
+      for (let i = 1; i < closes.length; i++) {
+        const h = highs && highs[i] != null ? highs[i] : closes[i];
+        const l = lows && lows[i] != null ? lows[i] : closes[i];
+        const prevC = closes[i - 1];
+        const val = Math.max(h - l, Math.abs(h - prevC), Math.abs(l - prevC));
+        tr.push(val);
+      }
+      const out = new Array(period).fill(null);
+      let atrVal = 0;
+      for (let i = 1; i <= period; i++) atrVal += tr[i];
+      atrVal /= period;
+      out.push(atrVal);
+      for (let i = period + 1; i < closes.length; i++) {
+        atrVal = (atrVal * (period - 1) + tr[i]) / period;
+        out.push(atrVal);
+      }
+      return out;
+    }
+
+    function fxrFindPivots(closes, w = 3) {
+      const ph = [], pl = [];
+      if (!closes || closes.length < w * 2 + 1) return { ph, pl };
+      for (let i = w; i < closes.length - w; i++) {
+        let isH = true, isL = true;
+        for (let j = 1; j <= w; j++) {
+          if (closes[i] <= closes[i - j] || closes[i] <= closes[i + j]) isH = false;
+          if (closes[i] >= closes[i - j] || closes[i] >= closes[i + j]) isL = false;
+        }
+        if (isH) ph.push({ i, v: closes[i] });
+        if (isL) pl.push({ i, v: closes[i] });
+      }
+      return { ph, pl };
+    }
+
+    function fxrGetLine(pivots, len) {
+      if (!pivots || pivots.length < 2) return null;
+      const p2 = pivots[pivots.length - 1];
+      const p1 = pivots[pivots.length - 2];
+      if (p2.i === p1.i) return null;
+      const m = (p2.v - p1.v) / (p2.i - p1.i);
+      const b = p2.v - m * p2.i;
+      const pts = [];
+      for (let i = 0; i < len; i++) {
+        pts.push(i < p1.i ? null : m * i + b);
+      }
+      return { pts, slope: m, lastV: m * (len - 1) + b };
+    }
+
+    function fxrDetectDow(ph, pl) {
+      if (ph.length < 2 || pl.length < 2) return '解析中（スイング蓄積中）';
+      const h2 = ph[ph.length - 1], h1 = ph[ph.length - 2];
+      const l2 = pl[pl.length - 1], l1 = pl[pl.length - 2];
+      if (h2.v > h1.v && l2.v > l1.v) return '上昇トレンド構造（高安切り上げ）';
+      if (h2.v < h1.v && l2.v < l1.v) return '下降トレンド構造（高安切り下げ）';
+      return 'レンジ・転換期（方向未定）';
+    }
+
+    function fxrCheckGranville(closes, emaArr, idx) {
+      if (idx < 2 || !closes || !emaArr) return null;
+      const p = closes[idx], pp = closes[idx - 1];
+      const e = emaArr[idx], pe = emaArr[idx - 1];
+      if (p == null || pp == null || e == null || pe == null) return null;
+      const emaUp = e > pe;
+      const emaFlatOrDown = e <= pe;
+      // 買い系4法則（上昇方向）
+      if (emaUp && pp <= pe && p > e) {
+        return { dir: 'up', badge: '上昇①', msg: 'EMAを上抜け（グランビル買い①型）' };
+      }
+      if (emaUp && pp >= pe && p < e) {
+        return { dir: 'up', badge: '上昇②', msg: '上昇EMAの一時割り込み（押し目候補・買い②型）' };
+      }
+      if (emaUp && p > e && pp > pe && p < pp && (p - e) / e < 0.0025) {
+        return { dir: 'up', badge: '上昇③', msg: '上昇EMA付近で下げ止まり気配（買い③型）' };
+      }
+      if (emaFlatOrDown && p < e && (e - p) / e > 0.012) {
+        return { dir: 'up', badge: '上昇④', msg: '下落EMAから下方乖離大（自律反発警戒・買い④型）' };
+      }
+      // 売り系4法則（下降方向）
+      if (pp >= pe && p < e && emaFlatOrDown) {
+        return { dir: 'dn', badge: '下降①', msg: 'EMAを下抜け（グランビル売り①型）' };
+      }
+      if (emaFlatOrDown && pp <= pe && p > e) {
+        return { dir: 'dn', badge: '下降②', msg: '下降EMAの一時上抜け（戻り候補・売り②型）' };
+      }
+      if (emaFlatOrDown && p < e && pp < pe && p > pp && (e - p) / e < 0.0025) {
+        return { dir: 'dn', badge: '下降③', msg: '下降EMA付近で伸び悩み気配（売り③型）' };
+      }
+      if (emaUp && p > e && (p - e) / e > 0.012) {
+        return { dir: 'dn', badge: '下降④', msg: '上昇EMAから上方乖離大（自律反落警戒・売り④型）' };
+      }
+      return null;
+    }
+
+    function fxrMedian(arr) {
+      const nums = arr.filter((v) => v != null && Number.isFinite(v)).slice().sort((a, b) => a - b);
+      if (!nums.length) return null;
+      const mid = Math.floor(nums.length / 2);
+      return nums.length % 2 === 0 ? (nums[mid - 1] + nums[mid]) / 2 : nums[mid];
+    }
+
+    function fxrCalcSignals(series, pairInfo) {
+      const closes = series && series.closes ? series.closes : [];
+      if (closes.length < 30) return null;
+      const highs = series.highs && series.highs.length === closes.length ? series.highs : closes;
+      const lows = series.lows && series.lows.length === closes.length ? series.lows : closes;
+      const mode = series.mode || 'real';
+      const n = closes.length - 1;
+
+      const R = fxrRsi(closes, 14);
+      const M = fxrMacd(closes, 12, 26, 9);
+      const B = fxrBb(closes, 20, 2, 3);
+      const E20 = fxrEma(closes, 20);
+      const E50 = fxrEma(closes, 50);
+      const A = fxrAtr(highs, lows, closes, 14);
+
+      const pNow = closes[n];
+      const pPrev = closes[n - 1];
+      const e20 = E20[n];
+      const e50 = E50[n];
+      const rNow = R[n];
+      const mN = M.line[n];
+      const mS = M.signal[n];
+      const atrNow = A[n];
+      const atrPips = atrNow != null && pairInfo ? atrNow / pairInfo.pip : null;
+
+      const pivots = fxrFindPivots(closes, mode === 'real' ? 3 : 2);
+      const resLine = fxrGetLine(pivots.ph, closes.length);
+      const supLine = fxrGetLine(pivots.pl, closes.length);
+      const dow = fxrDetectDow(pivots.ph, pivots.pl);
+      const gran = fxrCheckGranville(closes, E20, n);
+
+      const bbWidths = [];
+      for (let i = Math.max(0, n - 25); i <= n; i++) {
+        if (B.u[i] != null && B.l[i] != null && B.mid[i]) {
+          bbWidths.push(((B.u[i] - B.l[i]) / B.mid[i]) * 100);
+        }
+      }
+      const bbW = B.u[n] != null && B.mid[n] ? ((B.u[n] - B.l[n]) / B.mid[n]) * 100 : 0;
+      const medianBbW = fxrMedian(bbWidths);
+      const baseThreshold = mode === 'real' ? 2.2 : 0.35;
+      const isRange = bbW < baseThreshold || (medianBbW != null && bbW < medianBbW * 0.78);
+
+      let brk = null;
+      if (resLine && resLine.pts[n - 1] != null && resLine.pts[n] != null && pPrev <= resLine.pts[n - 1] && pNow > resLine.pts[n]) {
+        brk = { dir: 'up', badge: '上放れ', msg: '直近ピボット抵抗線を上抜け' };
+      } else if (supLine && supLine.pts[n - 1] != null && supLine.pts[n] != null && pPrev >= supLine.pts[n - 1] && pNow < supLine.pts[n]) {
+        brk = { dir: 'dn', badge: '下放れ', msg: '直近ピボット支持線を下抜け' };
+      }
+
+      let wemof = null;
+      if (B.u3[n] != null && pNow > B.u3[n]) {
+        wemof = { dir: 'dn', badge: '+3σ超過', msg: '統計的過熱圏（上方ファットテール警戒）' };
+      } else if (B.l3[n] != null && pNow < B.l3[n]) {
+        wemof = { dir: 'up', badge: '-3σ超過', msg: '統計的急落圏（下方ファットテール警戒）' };
+      }
+
+      const rScore = rNow != null ? (rNow < 30 ? 1 : rNow > 70 ? -1 : (50 - rNow) / 25) : 0;
+      const mDiff = mS != null && mN != null ? mN - mS : 0;
+      const mScore = mS != null ? (mDiff > 0 ? 0.7 : mDiff < 0 ? -0.7 : 0) : 0;
+      const bbHalf = B.u[n] != null && B.mid[n] != null ? Math.max(1e-9, B.u[n] - B.mid[n]) : 1;
+      const bScore = B.l[n] != null ? (pNow < B.l[n] ? 1 : pNow > B.u[n] ? -1 : (B.mid[n] - pNow) / bbHalf) : 0;
+      const eScore = e20 > e50 ? 0.5 : e20 < e50 ? -0.5 : 0;
+
+      const brkAdjust = brk ? (brk.dir === 'up' ? 10 : -10) : 0;
+      const wemofAdjust = wemof ? (wemof.dir === 'up' ? 10 : -10) : 0;
+      const rawComposite = rScore * 30 + mScore * 25 + bScore * 20 + eScore * 15 + brkAdjust + wemofAdjust;
+      const composite = Math.max(-100, Math.min(100, rawComposite));
+
+      const bbSpan = B.u[n] != null && B.l[n] != null ? B.u[n] - B.l[n] : 0;
+      const bbPos = bbSpan > 0 ? ((pNow - B.l[n]) / bbSpan) * 100 : 50;
+
+      return {
+        rsiArr: R,
+        macdLine: M.line,
+        macdSig: M.signal,
+        macdHist: M.hist,
+        bbMid: B.mid,
+        bbU: B.u,
+        bbL: B.l,
+        bbU3: B.u3,
+        bbL3: B.l3,
+        e20: E20,
+        e50: E50,
+        atrArr: A,
+        atrNow,
+        atrPips,
+        resLine: resLine ? resLine.pts : null,
+        supLine: supLine ? supLine.pts : null,
+        rNow,
+        mDiff,
+        bbPos,
+        bbW,
+        dow,
+        gran,
+        isRange,
+        brk,
+        wemof,
+        composite,
+        rScore,
+        mScore,
+        bScore,
+        eScore
+      };
+    }
+
+    function fxrVerdict(score) {
+      if (score > 40) return { text: '強い上昇優位', color: '#3fb950' };
+      if (score > 15) return { text: '上昇優位', color: '#56d364' };
+      if (score > -15) return { text: '均衡・様子見圏', color: '#8b949e' };
+      if (score > -40) return { text: '下降優位', color: '#f0883e' };
+      return { text: '強い下降優位', color: '#f85149' };
+    }
+
+    const FXRadar = (function () {
+      let initialized = false;
+      let mode = 'real'; // 'real' | 'sim'
+      let curPair = 'usdjpy';
+      let isDark = true;
+      let simScenario = 'random';
+      let simPlaying = false;
+      let simTimer = null;
+      let simSpeed = 1; // 1 or 3
+      let hoverIdx = null;
+      const realCache = {};
+      const simCache = {};
+      const seenLogKeys = new Set();
+
+      function formatDateYMD(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function buildOfflineDailySeries(pairKey) {
+        const pair = FXR_PAIRS[pairKey];
+        const seedMap = { usdjpy: 101, eurjpy: 202, gbpjpy: 303, audjpy: 404, eurusd: 505 };
+        const rand = mulberry32(seedMap[pairKey] || 777);
+        const count = 150;
+        const closes = [];
+        const labels = [];
+        const dates = [];
+        let price = pair.base * (0.965 + rand() * 0.03);
+        const vol = pair.base * 0.0042;
+        const today = new Date();
+        const dayList = [];
+        const cur = new Date(today.getTime());
+        while (dayList.length < count) {
+          const wd = cur.getDay();
+          if (wd !== 0 && wd !== 6) dayList.push(new Date(cur.getTime()));
+          cur.setDate(cur.getDate() - 1);
+        }
+        dayList.reverse();
+
+        for (let i = 0; i < count; i++) {
+          const drift = Math.sin(i / 18) * vol * 0.35;
+          const shock = (rand() - 0.49) * vol * 2.1;
+          price = Math.max(pair.pip * 50, price + drift + shock);
+          closes.push(Number(price.toFixed(pair.dec)));
+          const dt = dayList[i];
+          labels.push(`${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`);
+          dates.push(formatDateYMD(dt));
+        }
+        return {
+          mode: 'real',
+          source: 'offline',
+          isCloseOnly: true,
+          closes,
+          highs: closes.slice(),
+          lows: closes.slice(),
+          labels,
+          dates,
+          fetchedAt: new Date()
+        };
+      }
+
+      async function fetchFrankfurterSeries(pairKey) {
+        const pair = FXR_PAIRS[pairKey];
+        const endD = new Date();
+        const startD = new Date(endD.getTime() - 220 * 24 * 60 * 60 * 1000);
+        const url = `https://api.frankfurter.dev/v1/${formatDateYMD(startD)}..${formatDateYMD(endD)}?base=${pair.from}&symbols=${pair.to}`;
+        const ctrl = new AbortController();
+        const timerId = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const resp = await fetch(url, { signal: ctrl.signal });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const json = await resp.json();
+          const rates = json && json.rates ? json.rates : null;
+          if (!rates) throw new Error('レート形式エラー');
+          const keys = Object.keys(rates).sort();
+          const closes = [];
+          const labels = [];
+          const dates = [];
+          for (const k of keys) {
+            const val = rates[k] && rates[k][pair.to];
+            if (typeof val === 'number' && Number.isFinite(val)) {
+              closes.push(val);
+              labels.push(k.slice(5).replace('-', '/'));
+              dates.push(k);
+            }
+          }
+          if (closes.length < 30) throw new Error('データ本数不足');
+          return {
+            mode: 'real',
+            source: 'frankfurter',
+            isCloseOnly: true,
+            closes,
+            highs: closes.slice(),
+            lows: closes.slice(),
+            labels,
+            dates,
+            fetchedAt: new Date()
+          };
+        } finally {
+          clearTimeout(timerId);
+        }
+      }
+
+      function createSimSeries(pairKey, scenario) {
+        const pair = FXR_PAIRS[pairKey];
+        const baseSeed = { usdjpy: 11, eurjpy: 22, gbpjpy: 33, audjpy: 44, eurusd: 55 }[pairKey] || 99;
+        const scenSeed = { random: 1, uptrend: 2, downtrend: 3, range: 4, spike: 5 }[scenario] || 1;
+        const rand = mulberry32(baseSeed * 100 + scenSeed * 17 + Date.now() % 997);
+        const closes = [];
+        const highs = [];
+        const lows = [];
+        const labels = [];
+        let p = (realCache[pairKey] && realCache[pairKey].closes.length)
+          ? realCache[pairKey].closes[realCache[pairKey].closes.length - 1]
+          : pair.base;
+        const stepVol = pair.pip * (pair.type === 'jpy' ? 6.5 : 7.5);
+        const startMin = 9 * 60;
+
+        for (let i = 0; i < 120; i++) {
+          let delta = (rand() - 0.5) * stepVol * 2;
+          if (scenario === 'uptrend') {
+            delta += stepVol * (i % 24 >= 18 ? -0.45 : 0.32);
+          } else if (scenario === 'downtrend') {
+            delta += stepVol * (i % 24 >= 18 ? 0.45 : -0.32);
+          } else if (scenario === 'range') {
+            delta = (pair.base - p) * 0.08 + (rand() - 0.5) * stepVol * 0.85;
+          } else if (scenario === 'spike') {
+            delta = (rand() - 0.5) * stepVol * 0.9;
+            if (i === 116) delta = -stepVol * 6.5;
+            if (i === 117) delta = -stepVol * 4.5;
+            if (i === 118) delta = stepVol * 2.2;
+          }
+          const nextP = Math.max(pair.pip * 50, p + delta);
+          const wick = stepVol * (0.4 + rand() * 0.7);
+          const h = Math.max(p, nextP) + wick;
+          const l = Math.min(p, nextP) - wick;
+          p = nextP;
+          closes.push(Number(p.toFixed(pair.dec + 1)));
+          highs.push(Number(h.toFixed(pair.dec + 1)));
+          lows.push(Number(l.toFixed(pair.dec + 1)));
+          const totalMin = startMin + i * 5;
+          const hh = String(Math.floor((totalMin / 60) % 24)).padStart(2, '0');
+          const mm = String(totalMin % 60).padStart(2, '0');
+          labels.push(`${hh}:${mm}`);
+        }
+
+        return {
+          mode: 'sim',
+          source: 'sim',
+          isCloseOnly: false,
+          scenario,
+          stepCount: 120,
+          closes,
+          highs,
+          lows,
+          labels,
+          dates: labels.slice(),
+          rand
+        };
+      }
+
+      function stepSimSeries(series, pairKey) {
+        const pair = FXR_PAIRS[pairKey];
+        const stepVol = pair.pip * (pair.type === 'jpy' ? 6.5 : 7.5);
+        const closes = series.closes;
+        const p = closes[closes.length - 1];
+        const idx = series.stepCount;
+        const r = series.rand();
+        let delta = (r - 0.5) * stepVol * 2.1;
+
+        if (series.scenario === 'uptrend') {
+          delta += stepVol * (idx % 22 >= 16 ? -0.42 : 0.34);
+        } else if (series.scenario === 'downtrend') {
+          delta += stepVol * (idx % 22 >= 16 ? 0.42 : -0.34);
+        } else if (series.scenario === 'range') {
+          const anchor = closes[Math.max(0, closes.length - 30)];
+          delta = (anchor - p) * 0.1 + (r - 0.5) * stepVol * 0.85;
+        } else if (series.scenario === 'spike') {
+          if (idx % 35 === 10) delta = -stepVol * 7.2;
+          else if (idx % 35 === 25) delta = stepVol * 7.5;
+          else delta = (r - 0.5) * stepVol * 0.95;
+        }
+
+        const nextP = Math.max(pair.pip * 50, p + delta);
+        const wick = stepVol * (0.35 + series.rand() * 0.7);
+        const h = Math.max(p, nextP) + wick;
+        const l = Math.min(p, nextP) - wick;
+        closes.push(Number(nextP.toFixed(pair.dec + 1)));
+        series.highs.push(Number(h.toFixed(pair.dec + 1)));
+        series.lows.push(Number(l.toFixed(pair.dec + 1)));
+
+        const totalMin = 9 * 60 + idx * 5;
+        const hh = String(Math.floor((totalMin / 60) % 24)).padStart(2, '0');
+        const mm = String(totalMin % 60).padStart(2, '0');
+        const lbl = `${hh}:${mm}`;
+        series.labels.push(lbl);
+        series.dates.push(lbl);
+        series.stepCount += 1;
+
+        if (closes.length > 240) {
+          closes.shift();
+          series.highs.shift();
+          series.lows.shift();
+          series.labels.shift();
+          series.dates.shift();
+        }
+      }
+
+      function fmtRate(v, pair) {
+        if (v == null || !Number.isFinite(v)) return '-';
+        return Number(v).toFixed(pair.dec);
+      }
+
+      function setNotice(msg) {
+        const el = $('fxr-notice');
+        if (!el) return;
+        if (!msg) {
+          el.classList.add('hidden');
+          el.textContent = '';
+        } else {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        }
+      }
+
+      function setStatus(msg, isLiveColor) {
+        const el = $('fxr-status');
+        const dot = $('fxr-dot');
+        if (el) el.textContent = msg;
+        if (dot) dot.style.background = isLiveColor === 'warn' ? '#d97706' : isLiveColor === 'sim' ? '#388bfd' : '#238636';
+      }
+
+      function addSignalLog(badge, msg, color, timeLabel) {
+        const log = $('fxr-signal-log');
+        if (!log) return;
+        const empty = log.querySelector('.fxr-log-empty');
+        if (empty) empty.remove();
+        const item = document.createElement('div');
+        item.className = 'fxr-log-item';
+        const tSpan = document.createElement('span');
+        tSpan.className = 'fxr-log-time';
+        tSpan.textContent = timeLabel || '-';
+        const bSpan = document.createElement('span');
+        bSpan.className = 'fxr-log-badge';
+        bSpan.style.background = color;
+        bSpan.textContent = badge;
+        const mSpan = document.createElement('span');
+        mSpan.className = 'fxr-log-msg';
+        mSpan.textContent = msg;
+        item.appendChild(tSpan);
+        item.appendChild(bSpan);
+        item.appendChild(mSpan);
+        log.prepend(item);
+        while (log.children.length > 25) log.lastElementChild.remove();
+      }
+
+      function rebuildSignalLog(series, pair) {
+        const log = $('fxr-signal-log');
+        if (!log) return;
+        log.innerHTML = '<div class="fxr-log-empty">直近のテクニカルイベントはありません（待機中）</div>';
+        seenLogKeys.clear();
+        const closes = series.closes;
+        const startIdx = Math.max(30, closes.length - 45);
+        for (let i = startIdx; i <= closes.length; i++) {
+          const subSeries = {
+            mode: series.mode,
+            closes: closes.slice(0, i),
+            highs: series.highs.slice(0, i),
+            lows: series.lows.slice(0, i)
+          };
+          const s = fxrCalcSignals(subSeries, pair);
+          if (!s) continue;
+          const timeLbl = series.labels[i - 1] || `#${i}`;
+          const keyBase = `${series.mode}-${curPair}-${i}-${timeLbl}`;
+          if (s.brk && !seenLogKeys.has(keyBase + 'brk')) {
+            addSignalLog(s.brk.badge, `${pair.label}: ${s.brk.msg}`, s.brk.dir === 'up' ? '#2563eb' : '#ea580c', timeLbl);
+            seenLogKeys.add(keyBase + 'brk');
+          }
+          if (s.gran && !seenLogKeys.has(keyBase + 'gran' + s.gran.badge)) {
+            addSignalLog(s.gran.badge, `${pair.label}: ${s.gran.msg}`, s.gran.dir === 'up' ? '#238636' : '#da3633', timeLbl);
+            seenLogKeys.add(keyBase + 'gran' + s.gran.badge);
+          }
+          if (s.wemof && !seenLogKeys.has(keyBase + 'wemof' + s.wemof.badge)) {
+            addSignalLog('±3σ警戒', `${pair.label}: ${s.wemof.badge} ― ${s.wemof.msg}`, s.wemof.dir === 'up' ? '#16a34a' : '#dc2626', timeLbl);
+            seenLogKeys.add(keyBase + 'wemof' + s.wemof.badge);
+          }
+        }
+      }
+
+      function checkLatestLog(series, sigs, pair) {
+        const idx = series.closes.length;
+        const timeLbl = series.labels[idx - 1] || `#${idx}`;
+        const keyBase = `${series.mode}-${curPair}-${idx}-${timeLbl}`;
+        if (sigs.brk && !seenLogKeys.has(keyBase + 'brk')) {
+          addSignalLog(sigs.brk.badge, `${pair.label}: ${sigs.brk.msg}`, sigs.brk.dir === 'up' ? '#2563eb' : '#ea580c', timeLbl);
+          seenLogKeys.add(keyBase + 'brk');
+          const wrap = $('fxr-wrap');
+          if (wrap) {
+            wrap.classList.add('fxr-breakout-flash');
+            setTimeout(() => wrap.classList.remove('fxr-breakout-flash'), 1800);
+          }
+        }
+        if (sigs.gran && !seenLogKeys.has(keyBase + 'gran' + sigs.gran.badge)) {
+          addSignalLog(sigs.gran.badge, `${pair.label}: ${sigs.gran.msg}`, sigs.gran.dir === 'up' ? '#238636' : '#da3633', timeLbl);
+          seenLogKeys.add(keyBase + 'gran' + sigs.gran.badge);
+        }
+        if (sigs.wemof && !seenLogKeys.has(keyBase + 'wemof' + sigs.wemof.badge)) {
+          addSignalLog('±3σ警戒', `${pair.label}: ${sigs.wemof.badge} ― ${sigs.wemof.msg}`, sigs.wemof.dir === 'up' ? '#16a34a' : '#dc2626', timeLbl);
+          seenLogKeys.add(keyBase + 'wemof' + sigs.wemof.badge);
+        }
+      }
+
+      function setupCanvas(canvas) {
+        const wrap = canvas.parentElement;
+        const w = Math.max(240, wrap.clientWidth || 640);
+        const h = Math.max(80, wrap.clientHeight || 180);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawCharts(series, sigs) {
+        const pair = FXR_PAIRS[curPair];
+        const viewLen = Math.min(75, series.closes.length);
+        const offset = series.closes.length - viewLen;
+        const closes = series.closes.slice(offset);
+        const labels = series.labels.slice(offset);
+        const bbU = sigs.bbU.slice(offset);
+        const bbL = sigs.bbL.slice(offset);
+        const bbU3 = sigs.bbU3.slice(offset);
+        const bbL3 = sigs.bbL3.slice(offset);
+        const e20 = sigs.e20.slice(offset);
+        const e50 = sigs.e50.slice(offset);
+        const resLine = sigs.resLine ? sigs.resLine.slice(offset) : [];
+        const supLine = sigs.supLine ? sigs.supLine.slice(offset) : [];
+        const rsiArr = sigs.rsiArr.slice(offset);
+        const macdLine = sigs.macdLine.slice(offset);
+        const macdSig = sigs.macdSig.slice(offset);
+        const macdHist = sigs.macdHist.slice(offset);
+
+        const gridCol = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.07)';
+        const textCol = isDark ? 'rgba(230,237,243,0.55)' : 'rgba(30,41,59,0.55)';
+
+        // 1. Price Chart
+        const pCanvas = $('fxr-price');
+        if (pCanvas) {
+          const { ctx, w, h } = setupCanvas(pCanvas);
+          ctx.clearRect(0, 0, w, h);
+          const padL = 8, padR = 54, padT = 10, padB = 20;
+          const cw = w - padL - padR;
+          const ch = h - padT - padB;
+
+          const allVals = []
+            .concat(closes, bbU, bbL, bbU3, bbL3, e20, e50, resLine, supLine)
+            .filter((v) => v != null && Number.isFinite(v));
+          let minV = Math.min(...allVals);
+          let maxV = Math.max(...allVals);
+          if (maxV - minV < pair.pip * 5) {
+            maxV += pair.pip * 5;
+            minV -= pair.pip * 5;
+          }
+          const padRange = (maxV - minV) * 0.08;
+          minV -= padRange;
+          maxV += padRange;
+
+          const xAt = (i) => padL + (viewLen <= 1 ? 0 : (i / (viewLen - 1)) * cw);
+          const yAt = (v) => padT + ((maxV - v) / (maxV - minV)) * ch;
+
+          // Grid & right Y axis
+          ctx.font = '10px "SF Mono", Consolas, monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          for (let g = 0; g <= 4; g++) {
+            const val = minV + ((maxV - minV) * g) / 4;
+            const y = yAt(val);
+            ctx.strokeStyle = gridCol;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padL, y);
+            ctx.lineTo(padL + cw, y);
+            ctx.stroke();
+            ctx.fillStyle = textCol;
+            ctx.fillText(fmtRate(val, pair), padL + cw + 5, y);
+          }
+
+          // Bottom X labels
+          ctx.textBaseline = 'top';
+          const tickCount = 5;
+          for (let t = 0; t < tickCount; t++) {
+            const idx = Math.min(viewLen - 1, Math.round((t / (tickCount - 1)) * (viewLen - 1)));
+            ctx.textAlign = t === 0 ? 'left' : t === tickCount - 1 ? 'right' : 'center';
+            ctx.fillStyle = textCol;
+            ctx.fillText(labels[idx] || '', xAt(idx), padT + ch + 5);
+          }
+
+          // BB ±2σ fill
+          ctx.save();
+          ctx.fillStyle = isDark ? 'rgba(191,145,243,0.07)' : 'rgba(124,58,237,0.06)';
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i < viewLen; i++) {
+            if (bbU[i] == null) continue;
+            if (!started) { ctx.moveTo(xAt(i), yAt(bbU[i])); started = true; }
+            else ctx.lineTo(xAt(i), yAt(bbU[i]));
+          }
+          for (let i = viewLen - 1; i >= 0; i--) {
+            if (bbL[i] == null) continue;
+            ctx.lineTo(xAt(i), yAt(bbL[i]));
+          }
+          if (started) { ctx.closePath(); ctx.fill(); }
+          ctx.restore();
+
+          function drawSeriesLine(arr, color, width, dash) {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            if (dash) ctx.setLineDash(dash);
+            ctx.beginPath();
+            let on = false;
+            for (let i = 0; i < arr.length; i++) {
+              if (arr[i] == null || !Number.isFinite(arr[i])) { on = false; continue; }
+              const x = xAt(i), y = yAt(arr[i]);
+              if (!on) { ctx.moveTo(x, y); on = true; }
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          drawSeriesLine(bbU3, isDark ? 'rgba(248,81,73,0.28)' : 'rgba(220,38,38,0.28)', 1, [2, 3]);
+          drawSeriesLine(bbL3, isDark ? 'rgba(63,185,80,0.28)' : 'rgba(22,163,74,0.28)', 1, [2, 3]);
+          drawSeriesLine(bbU, isDark ? 'rgba(191,145,243,0.45)' : 'rgba(124,58,237,0.4)', 1, [4, 3]);
+          drawSeriesLine(bbL, isDark ? 'rgba(191,145,243,0.45)' : 'rgba(124,58,237,0.4)', 1, [4, 3]);
+          drawSeriesLine(resLine, '#f85149', 1.2, [5, 4]);
+          drawSeriesLine(supLine, '#3fb950', 1.2, [5, 4]);
+          drawSeriesLine(e50, isDark ? 'rgba(248,81,73,0.72)' : 'rgba(220,38,38,0.68)', 1.2);
+          drawSeriesLine(e20, isDark ? 'rgba(255,166,87,0.88)' : 'rgba(217,119,6,0.85)', 1.3);
+          drawSeriesLine(closes, isDark ? '#79c0ff' : '#1d4ed8', 2.0);
+
+          // Crosshair hover
+          if (hoverIdx != null && hoverIdx >= 0 && hoverIdx < viewLen) {
+            const hx = xAt(hoverIdx);
+            const hy = yAt(closes[hoverIdx]);
+            ctx.save();
+            ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.28)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(hx, padT);
+            ctx.lineTo(hx, padT + ch);
+            ctx.stroke();
+            ctx.fillStyle = isDark ? '#79c0ff' : '#1d4ed8';
+            ctx.beginPath();
+            ctx.arc(hx, hy, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // 2. RSI Chart
+        const rCanvas = $('fxr-rsi');
+        if (rCanvas) {
+          const { ctx, w, h } = setupCanvas(rCanvas);
+          ctx.clearRect(0, 0, w, h);
+          const padL = 8, padR = 36, padT = 8, padB = 8;
+          const cw = w - padL - padR;
+          const ch = h - padT - padB;
+          const xAt = (i) => padL + (viewLen <= 1 ? 0 : (i / (viewLen - 1)) * cw);
+          const yAt = (v) => padT + ((100 - v) / 100) * ch;
+
+          // Highlight zones >70 and <30
+          ctx.fillStyle = 'rgba(248,81,73,0.08)';
+          ctx.fillRect(padL, yAt(100), cw, yAt(70) - yAt(100));
+          ctx.fillStyle = 'rgba(63,185,80,0.08)';
+          ctx.fillRect(padL, yAt(30), cw, yAt(0) - yAt(30));
+
+          ctx.font = '10px "SF Mono", Consolas, monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          [70, 50, 30].forEach((lvl) => {
+            const y = yAt(lvl);
+            ctx.save();
+            ctx.strokeStyle = lvl === 70 ? 'rgba(248,81,73,0.45)' : lvl === 30 ? 'rgba(63,185,80,0.45)' : gridCol;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(padL, y);
+            ctx.lineTo(padL + cw, y);
+            ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = textCol;
+            ctx.fillText(String(lvl), padL + cw + 5, y);
+          });
+
+          ctx.strokeStyle = '#ffa657';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          let on = false;
+          for (let i = 0; i < viewLen; i++) {
+            if (rsiArr[i] == null) continue;
+            const x = xAt(i), y = yAt(rsiArr[i]);
+            if (!on) { ctx.moveTo(x, y); on = true; }
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // 3. MACD Chart
+        const mCanvas = $('fxr-macd');
+        if (mCanvas) {
+          const { ctx, w, h } = setupCanvas(mCanvas);
+          ctx.clearRect(0, 0, w, h);
+          const padL = 8, padR = 46, padT = 8, padB = 8;
+          const cw = w - padL - padR;
+          const ch = h - padT - padB;
+          const mVals = []
+            .concat(macdLine, macdSig, macdHist)
+            .filter((v) => v != null && Number.isFinite(v));
+          let maxAbs = mVals.length ? Math.max(...mVals.map((v) => Math.abs(v))) : 0.01;
+          if (maxAbs === 0) maxAbs = 0.01;
+          maxAbs *= 1.15;
+          const xAt = (i) => padL + (viewLen <= 1 ? 0 : (i / (viewLen - 1)) * cw);
+          const yAt = (v) => padT + ((maxAbs - v) / (maxAbs * 2)) * ch;
+
+          // Zero line
+          const y0 = yAt(0);
+          ctx.strokeStyle = gridCol;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, y0);
+          ctx.lineTo(padL + cw, y0);
+          ctx.stroke();
+
+          ctx.font = '10px "SF Mono", Consolas, monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = textCol;
+          ctx.fillText('0', padL + cw + 5, y0);
+
+          // Histogram
+          const barW = Math.max(1.5, (cw / viewLen) * 0.58);
+          for (let i = 0; i < viewLen; i++) {
+            const hv = macdHist[i];
+            if (hv == null) continue;
+            const x = xAt(i) - barW / 2;
+            const y = yAt(hv);
+            ctx.fillStyle = hv >= 0 ? 'rgba(63,185,80,0.45)' : 'rgba(248,81,73,0.45)';
+            ctx.fillRect(x, Math.min(y, y0), barW, Math.max(1, Math.abs(y - y0)));
+          }
+
+          function drawMacdPath(arr, color, width) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.beginPath();
+            let on = false;
+            for (let i = 0; i < viewLen; i++) {
+              if (arr[i] == null) continue;
+              const x = xAt(i), y = yAt(arr[i]);
+              if (!on) { ctx.moveTo(x, y); on = true; }
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          drawMacdPath(macdLine, '#39d353', 1.6);
+          drawMacdPath(macdSig, '#f85149', 1.2);
+        }
+      }
+
+      function renderCourseNote(sigs, pair, series) {
+        const el = $('fxr-course-note');
+        if (!el) return;
+        const atrText = sigs.atrPips != null ? `${sigs.atrPips.toFixed(1)} pips` : '-';
+        const atr2x = sigs.atrPips != null ? `${(sigs.atrPips * 2).toFixed(1)} pips` : '-';
+        const notes = [];
+        if (sigs.dow.includes('上昇')) {
+          notes.push('ダウ理論は高値・安値の切り上げ（上昇構造）です。');
+        } else if (sigs.dow.includes('下降')) {
+          notes.push('ダウ理論は高値・安値の切り下げ（下降構造）です。');
+        } else {
+          notes.push('ダウ理論上は方向が定まっていないレンジ・転換期です。');
+        }
+        if (sigs.isRange) {
+          notes.push('ボリンジャーバンド幅が収縮しており、低ボラティリティのレンジ相場に近い状態です（第5回・トレンド指標のだましに注意）。');
+        } else {
+          notes.push(`ボラティリティが拡大傾向（BB幅 ${sigs.bbW.toFixed(2)}%）です。`);
+        }
+        if (sigs.wemof) {
+          notes.push(`【重要警戒】価格が${sigs.wemof.badge}に達しています。第7回で学んだ「ファットテール（極端な値動き）」発生中は、逆張り・順張りとも想定外の滑りに注意してください。`);
+        } else if (sigs.gran) {
+          notes.push(`第5回グランビル判定では「${sigs.gran.badge}（${sigs.gran.msg}）」が出現中ですが、第7回の通り似たオシレーターの重ねすぎ（多重共線性）は避け、「方向（ダウ）＋ATR(${atrText})×2倍＝${atr2x}の損切り幅＋2%ルール」を優先してください。`);
+        } else {
+          notes.push(`現在のATR(14)は ${atrText} です。第7・12回の基準（ATR×1.5〜2倍＝約 ${atr2x}）を損切り幅の目安にして、タブ2で2%ルール適正数量を確認できます。`);
+        }
+        el.innerHTML = `<strong>講座3軸チェックコメント（${pair.label} / ${series.mode === 'real' ? 'ECB日足' : '5分足シミュレーター'}）：</strong>${notes.join(' ')}`;
+      }
+
+      function renderUI(series, rebuildLog) {
+        const pair = FXR_PAIRS[curPair];
+        const sigs = fxrCalcSignals(series, pair);
+        if (!sigs) return;
+
+        const closes = series.closes;
+        const latest = closes[closes.length - 1];
+        const prev = closes[closes.length - 2];
+        const chgPct = prev ? ((latest - prev) / prev) * 100 : 0;
+
+        $('fxr-sym').textContent = `${pair.label}（${pair.sub}）`;
+        $('fxr-pval').textContent = fmtRate(latest, pair);
+        const pchg = $('fxr-pchg');
+        pchg.textContent = `${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%`;
+        pchg.className = 'fxr-pchg ' + (chgPct >= 0 ? 'fxr-up' : 'fxr-dn');
+
+        $('fxr-main-title').textContent = series.mode === 'real'
+          ? 'PRICE · EMA20/50 · BOLLINGER BANDS (±2σ/±3σ) · PIVOT LINE（ECB日足・直近75営業日表示）'
+          : `PRICE · EMA20/50 · BOLLINGER BANDS (±2σ/±3σ) · PIVOT LINE（5分足シミュレーター #${series.stepCount}本）`;
+
+        const v = fxrVerdict(sigs.composite);
+        const scEl = $('fxr-score');
+        const vdEl = $('fxr-verdict');
+        const mtEl = $('fxr-meter');
+        if (scEl) { scEl.textContent = (sigs.composite > 0 ? '+' : '') + sigs.composite.toFixed(0); scEl.style.color = v.color; }
+        if (vdEl) { vdEl.textContent = v.text; vdEl.style.color = v.color; }
+        if (mtEl) { mtEl.style.width = `${(sigs.composite + 100) / 2}%`; mtEl.style.background = v.color; }
+
+        const phEl = $('fxr-market-phase');
+        if (phEl) {
+          phEl.textContent = sigs.isRange ? 'レンジ・収縮圏' : (sigs.composite > 20 ? '上昇優位フェーズ' : sigs.composite < -20 ? '下降優位フェーズ' : '均衡状態');
+          phEl.style.background = sigs.isRange ? '#6e7681' : (sigs.composite > 20 ? '#238636' : sigs.composite < -20 ? '#da3633' : '#1f6feb');
+        }
+        $('fxr-dow-status').textContent = sigs.dow;
+        $('fxr-range-status').textContent = sigs.isRange
+          ? `低ボラ・レンジ傾向（BB幅 ${sigs.bbW.toFixed(2)}%）`
+          : `値動き拡大中（BB幅 ${sigs.bbW.toFixed(2)}%）`;
+        const wEl = $('fxr-wemof-status');
+        wEl.textContent = sigs.wemof ? `${sigs.wemof.badge}（${sigs.wemof.msg}）` : '正常範囲（±3σ内）';
+        wEl.style.color = sigs.wemof ? (sigs.wemof.dir === 'dn' ? '#f85149' : '#3fb950') : '';
+
+        $('fxr-atr-label').textContent = series.isCloseOnly ? 'ATR(14)（終値ベース目安）' : 'ATR(14)（真の値幅）';
+        $('fxr-atr-status').textContent = sigs.atrPips != null ? `${sigs.atrPips.toFixed(1)} pips` : '-';
+
+        const badge = (score) => score > 0.2 ? ['fxr-b-buy', '上向き圏'] : score < -0.2 ? ['fxr-b-sell', '下向き圏'] : ['fxr-b-neutral', '中立圏'];
+        const [rb, rl] = badge(sigs.rScore);
+        const [mb, ml] = badge(sigs.mScore);
+        const [bb2, bl] = badge(sigs.bScore);
+        const [eb, el] = badge(sigs.eScore);
+        const txtCol = isDark ? '#e6edf3' : '#1a1a2e';
+        const rCol = sigs.rNow < 30 ? '#3fb950' : sigs.rNow > 70 ? '#f85149' : txtCol;
+        const mCol = sigs.mDiff >= 0 ? '#3fb950' : '#f85149';
+        const bCol = sigs.bbPos < 20 ? '#3fb950' : sigs.bbPos > 80 ? '#f85149' : txtCol;
+
+        $('fxr-ind-grid').innerHTML = `
+          <div class="fxr-ind-card"><div class="fxr-ind-name">RSI (14)</div><div class="fxr-ind-val" style="color:${rCol}">${sigs.rNow != null ? sigs.rNow.toFixed(1) : '-'}</div><span class="fxr-ind-badge ${rb}">${rl}</span></div>
+          <div class="fxr-ind-card"><div class="fxr-ind-name">MACD乖離</div><div class="fxr-ind-val" style="color:${mCol}">${sigs.mDiff >= 0 ? '▲' : '▼'} ${Math.abs(sigs.mDiff).toFixed(pair.type === 'jpy' ? 3 : 5)}</div><span class="fxr-ind-badge ${mb}">${ml}</span></div>
+          <div class="fxr-ind-card"><div class="fxr-ind-name">BB位置 (±2σ)</div><div class="fxr-ind-val" style="color:${bCol}">${sigs.bbPos.toFixed(0)}%</div><span class="fxr-ind-badge ${bb2}">${bl}</span></div>
+          <div class="fxr-ind-card"><div class="fxr-ind-name">EMA20 vs 50</div><div class="fxr-ind-val" style="color:${sigs.eScore > 0 ? '#3fb950' : '#f85149'}">${sigs.eScore > 0 ? 'EMA20＞50' : 'EMA20＜50'}</div><span class="fxr-ind-badge ${eb}">${el}</span></div>
+        `;
+
+        renderCourseNote(sigs, pair, series);
+
+        if (rebuildLog) {
+          rebuildSignalLog(series, pair);
+        } else {
+          checkLatestLog(series, sigs, pair);
+        }
+
+        const lastDate = series.dates[series.dates.length - 1] || '';
+        if (series.mode === 'real') {
+          $('fxr-updated').textContent = series.source === 'frankfurter'
+            ? `データ：ECB公表日足（最新日付 ${lastDate} / 取得時刻 ${series.fetchedAt.toLocaleTimeString('ja-JP')}）`
+            : `データ：オフライン練習用サンプル日足（最新日付 ${lastDate}）`;
+        } else {
+          $('fxr-updated').textContent = `データ：5分足シミュレーター（シナリオ「${series.scenario}」 / 現在 ${series.stepCount}本目）`;
+        }
+
+        requestAnimationFrame(() => drawCharts(series, sigs));
+      }
+
+      function getActiveSeries() {
+        if (mode === 'real') return realCache[curPair];
+        if (!simCache[curPair] || simCache[curPair].scenario !== simScenario) {
+          simCache[curPair] = createSimSeries(curPair, simScenario);
+        }
+        return simCache[curPair];
+      }
+
+      async function loadRealPair(pairKey, force) {
+        if (!force && realCache[pairKey]) {
+          const s = realCache[pairKey];
+          if (s.source === 'frankfurter') {
+            setNotice('');
+            setStatus('実データ（ECB日足）', 'ok');
+          } else {
+            setNotice('為替APIへ接続できなかったため、2026年12月基準のオフライン練習データで表示しています（「最新レート再取得」で再試行できます）。');
+            setStatus('オフライン練習データ', 'warn');
+          }
+          renderUI(s, true);
+          return;
+        }
+        setStatus('ECB日足を取得中...', 'ok');
+        try {
+          const s = await fetchFrankfurterSeries(pairKey);
+          realCache[pairKey] = s;
+          setNotice('');
+          setStatus('実データ（ECB日足）', 'ok');
+          renderUI(s, true);
+        } catch (err) {
+          const fallback = buildOfflineDailySeries(pairKey);
+          realCache[pairKey] = fallback;
+          setNotice('為替API（Frankfurter / ECB）へ接続できなかったため、オフライン練習データで表示しています。');
+          setStatus('オフライン練習データ', 'warn');
+          renderUI(fallback, true);
+        }
+      }
+
+      function stopSimTimer() {
+        if (simTimer) {
+          clearInterval(simTimer);
+          simTimer = null;
+        }
+        simPlaying = false;
+        const btn = $('fxr-sim-play');
+        if (btn) btn.textContent = '▶ 再生';
+      }
+
+      function startSimTimer() {
+        stopSimTimer();
+        simPlaying = true;
+        const btn = $('fxr-sim-play');
+        if (btn) btn.textContent = '⏸ 一時停止';
+        const ms = simSpeed === 3 ? 450 : 1300;
+        simTimer = setInterval(() => {
+          if (mode !== 'sim') { stopSimTimer(); return; }
+          const s = getActiveSeries();
+          stepSimSeries(s, curPair);
+          renderUI(s, false);
+        }, ms);
+      }
+
+      function buildPairTabs() {
+        const container = $('fxr-tabs');
+        if (!container) return;
+        container.innerHTML = Object.keys(FXR_PAIRS).map((key) =>
+          `<button type="button" class="fxr-tab${key === curPair ? ' active' : ''}" data-pair="${key}">${FXR_PAIRS[key].label}</button>`
+        ).join('');
+        container.querySelectorAll('.fxr-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            curPair = btn.getAttribute('data-pair');
+            hoverIdx = null;
+            buildPairTabs();
+            if (mode === 'real') {
+              loadRealPair(curPair, false);
+            } else {
+              setNotice('');
+              setStatus('練習シミュレーター', 'sim');
+              renderUI(getActiveSeries(), true);
+            }
+          });
+        });
+      }
+
+      function bindCanvasHover() {
+        const canvas = $('fxr-price');
+        const tip = $('fxr-tooltip');
+        if (!canvas || !tip) return;
+
+        function handleMove(clientX) {
+          const s = getActiveSeries();
+          if (!s || !s.closes.length) return;
+          const sigs = fxrCalcSignals(s, FXR_PAIRS[curPair]);
+          if (!sigs) return;
+          const rect = canvas.getBoundingClientRect();
+          const padL = 8, padR = 54;
+          const cw = Math.max(10, rect.width - padL - padR);
+          const viewLen = Math.min(75, s.closes.length);
+          const relX = Math.max(0, Math.min(cw, clientX - rect.left - padL));
+          const idx = Math.round((relX / cw) * (viewLen - 1));
+          hoverIdx = idx;
+
+          const realIdx = s.closes.length - viewLen + idx;
+          const pair = FXR_PAIRS[curPair];
+          const dt = s.dates[realIdx] || s.labels[realIdx] || '';
+          const closeV = fmtRate(s.closes[realIdx], pair);
+          const e20V = fmtRate(sigs.e20[realIdx], pair);
+          const e50V = fmtRate(sigs.e50[realIdx], pair);
+          const rsiV = sigs.rsiArr[realIdx] != null ? sigs.rsiArr[realIdx].toFixed(1) : '-';
+          const macdV = sigs.macdLine[realIdx] != null ? sigs.macdLine[realIdx].toFixed(pair.type === 'jpy' ? 3 : 5) : '-';
+
+          tip.innerHTML = `<strong>${dt}</strong><br>終値: ${closeV} / EMA20: ${e20V}<br>EMA50: ${e50V} / RSI: ${rsiV} / MACD: ${macdV}`;
+          tip.classList.remove('hidden');
+          drawCharts(s, sigs);
+        }
+
+        canvas.addEventListener('mousemove', (e) => handleMove(e.clientX));
+        canvas.addEventListener('mouseleave', () => {
+          hoverIdx = null;
+          tip.classList.add('hidden');
+          const s = getActiveSeries();
+          if (s) {
+            const sigs = fxrCalcSignals(s, FXR_PAIRS[curPair]);
+            if (sigs) drawCharts(s, sigs);
+          }
+        });
+      }
+
+      function bindControls() {
+        $('fxr-theme-toggle').addEventListener('click', () => {
+          isDark = !isDark;
+          const wrap = $('fxr-wrap');
+          wrap.classList.toggle('fxr-theme-dark', isDark);
+          wrap.classList.toggle('fxr-theme-light', !isDark);
+          $('fxr-theme-toggle').textContent = isDark ? '☀ ライト表示' : '🌙 ダーク表示';
+          const s = getActiveSeries();
+          if (s) renderUI(s, false);
+        });
+
+        $('fxr-mode-real').addEventListener('click', () => {
+          mode = 'real';
+          stopSimTimer();
+          $('fxr-mode-real').classList.add('active');
+          $('fxr-mode-sim').classList.remove('active');
+          $('fxr-real-controls').classList.remove('hidden');
+          $('fxr-sim-controls').classList.add('hidden');
+          loadRealPair(curPair, false);
+        });
+
+        $('fxr-mode-sim').addEventListener('click', () => {
+          mode = 'sim';
+          $('fxr-mode-sim').classList.add('active');
+          $('fxr-mode-real').classList.remove('active');
+          $('fxr-real-controls').classList.add('hidden');
+          $('fxr-sim-controls').classList.remove('hidden');
+          setNotice('');
+          setStatus('練習シミュレーター', 'sim');
+          renderUI(getActiveSeries(), true);
+        });
+
+        $('fxr-refresh-btn').addEventListener('click', () => {
+          loadRealPair(curPair, true);
+        });
+
+        $('fxr-sim-scenario').addEventListener('change', (e) => {
+          simScenario = e.target.value;
+          simCache[curPair] = createSimSeries(curPair, simScenario);
+          renderUI(simCache[curPair], true);
+        });
+
+        $('fxr-sim-play').addEventListener('click', () => {
+          if (simPlaying) stopSimTimer();
+          else startSimTimer();
+        });
+
+        $('fxr-sim-step').addEventListener('click', () => {
+          const s = getActiveSeries();
+          stepSimSeries(s, curPair);
+          renderUI(s, false);
+        });
+
+        $('fxr-sim-reset').addEventListener('click', () => {
+          stopSimTimer();
+          simCache[curPair] = createSimSeries(curPair, simScenario);
+          renderUI(simCache[curPair], true);
+        });
+
+        $('fxr-sim-speed').addEventListener('click', () => {
+          simSpeed = simSpeed === 1 ? 3 : 1;
+          $('fxr-sim-speed').textContent = `速度 ${simSpeed}x`;
+          if (simPlaying) startSimTimer();
+        });
+
+        $('fxr-sync-tab2').addEventListener('click', () => {
+          const s = getActiveSeries();
+          if (!s) return;
+          const pair = FXR_PAIRS[curPair];
+          const sigs = fxrCalcSignals(s, pair);
+          const latest = s.closes[s.closes.length - 1];
+          $('t2-pair-type').value = pair.type;
+          $('t2-rate').value = Number(latest.toFixed(pair.dec));
+          if (pair.type === 'usd' && realCache.usdjpy && realCache.usdjpy.closes.length) {
+            const uj = realCache.usdjpy.closes[realCache.usdjpy.closes.length - 1];
+            $('t2-usdjpy').value = Number(uj.toFixed(2));
+          }
+          $('t2-sl-mode').value = 'atr';
+          if (sigs && sigs.atrPips != null) {
+            $('t2-atr-pips').value = Math.max(1, Number(sigs.atrPips.toFixed(1)));
+          }
+          updateTab2();
+          switchTab('tab2');
+        });
+
+        window.addEventListener('resize', () => {
+          if ($('tab5').classList.contains('active')) {
+            const s = getActiveSeries();
+            if (s) {
+              const sigs = fxrCalcSignals(s, FXR_PAIRS[curPair]);
+              if (sigs) drawCharts(s, sigs);
+            }
+          }
+        });
+      }
+
+      return {
+        onActivate() {
+          if (!initialized) {
+            initialized = true;
+            buildPairTabs();
+            bindControls();
+            bindCanvasHover();
+            loadRealPair(curPair, false);
+          } else {
+            const s = getActiveSeries();
+            if (s) {
+              const sigs = fxrCalcSignals(s, FXR_PAIRS[curPair]);
+              if (sigs) requestAnimationFrame(() => drawCharts(s, sigs));
+            }
+          }
+        },
+        onDeactivate() {
+          if (simPlaying) stopSimTimer();
+        }
+      };
+    })();
+
     // 初期計算
     updateTab2();
     updateTab3();
     updateTab4();
+    if (location.hash && /^#tab[1-5]$/.test(location.hash)) {
+      switchTab(location.hash.slice(1));
+    }
   </script>
 </body>
 </html>
